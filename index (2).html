@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zynext Partners — India's Premier Loan DSA Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════════════════
+   LUXURY EDITORIAL DESIGN SYSTEM
+   Palette: Deep Midnight Navy · Warm Gold · Ivory
+   Type: Cormorant Garamond (display) + DM Sans (body)
+════════════════════════════════════════════ */
+:root {
+  --night:    #050A18;
+  --deep:     #080F22;
+  --navy:     #0A1430;
+  --navy2:    #0E1C42;
+  --cobalt:   #1243B0;
+  --blue:     #1A5CE8;
+  --ice:      #E8F0FF;
+  --ice2:     #F4F7FF;
+  --gold:     #C9922A;
+  --gold2:    #E8B84B;
+  --gold3:    #FDD87A;
+  --cream:    #FBF8F1;
+  --ivory:    #F5F1E8;
+  --text:     #1A1F2E;
+  --muted:    #64748B;
+  --soft:     #94A3B8;
+  --border:   #E2E8F8;
+  --white:    #FFFFFF;
+  --green:    #059669;
+  --red:      #DC2626;
+  --r4:4px; --r8:8px; --r12:12px; --r16:16px; --r24:24px; --r32:32px; --r48:48px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ice2);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.display { font-family: 'Cormorant Garamond', serif; }
+.grotesk { font-family: 'Space Grotesk', sans-serif; }
+.mono    { font-family: 'JetBrains Mono', monospace; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--night); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ── Selection ── */
+::selection { background: var(--gold2); color: var(--night); }
+
+/* ─────────────────────────────
+   PRELOADER
+───────────────────────────── */
+#preloader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--night);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 20px;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+#preloader.out { opacity: 0; visibility: hidden; }
+.pl-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 700;
+  color: #fff; letter-spacing: -.02em;
+  opacity: 0; animation: plFade 1s .3s forwards;
+}
+.pl-logo em { color: var(--gold2); font-style: normal; }
+.pl-bar {
+  width: 200px; height: 2px;
+  background: rgba(255,255,255,.1);
+  border-radius: 2px; overflow: hidden;
+}
+.pl-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  animation: plFill 1.2s .4s ease-out forwards;
+}
+@keyframes plFade { to { opacity: 1; } }
+@keyframes plFill { to { width: 100%; } }
+
+/* ─────────────────────────────
+   NAV
+───────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  transition: all .35s cubic-bezier(.4,0,.2,1);
+}
+#nav.top { background: transparent; }
+#nav.dark {
+  background: rgba(5,10,24,.96);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(201,146,42,.15);
+  box-shadow: 0 4px 40px rgba(0,0,0,.5);
+}
+.nav-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--cobalt), var(--blue));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.brand-mark::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.2);
+}
+.brand-text { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -.02em; }
+.brand-text span { color: var(--gold2); }
+.brand-sub { font-size: 9px; color: rgba(255,255,255,.4); letter-spacing: .12em; text-transform: uppercase; margin-top: 1px; }
+
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-link {
+  font-size: 13.5px; font-weight: 500;
+  color: rgba(255,255,255,.6);
+  padding: 7px 14px; border-radius: 8px;
+  cursor: pointer; transition: all .2s;
+  background: none; border: none; text-decoration: none;
+}
+.nav-link:hover { color: #fff; background: rgba(255,255,255,.07); }
+.nav-link.active { color: var(--gold2); }
+
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(232,184,75,.08);
+  border: 1px solid rgba(232,184,75,.25);
+  border-radius: 99px; padding: 4px 12px;
+  font-size: 11px; font-weight: 600; color: var(--gold2);
+  letter-spacing: .04em;
+}
+.nav-badge .dot { width: 6px; height: 6px; background: #22C55E; border-radius: 50%; animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.7); } }
+
+.btn-nav {
+  background: linear-gradient(135deg, var(--gold), #B8791A);
+  color: var(--night); font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px; font-weight: 700;
+  padding: 9px 22px; border-radius: 8px;
+  border: none; cursor: pointer;
+  transition: all .25s; white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(201,146,42,.3);
+}
+.btn-nav:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,146,42,.45); }
+
+/* Mobile menu */
+#mob-menu {
+  display: none;
+  background: rgba(5,10,24,.98);
+  border-top: 1px solid rgba(201,146,42,.1);
+  padding: 16px 24px 24px;
+}
+#mob-menu.open { display: block; }
+.mob-link {
+  display: block; padding: 11px 14px;
+  color: rgba(255,255,255,.65); font-size: 14px; font-weight: 500;
+  border-radius: 8px; text-decoration: none;
+  transition: all .2s;
+}
+.mob-link:hover { color: #fff; background: rgba(255,255,255,.06); }
+
+#ham-btn { background: none; border: none; cursor: pointer; color: rgba(255,255,255,.7); padding: 6px; }
+
+/* ─────────────────────────────
+   BUTTONS
+───────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--cobalt) 100%);
+  color: #fff; font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px; font-weight: 700;
+  padding: 14px 28px; border-radius: 10px;
+  border: none; cursor: pointer; text-decoration: none;
+  transition: all .25s;
+  box-shadow: 0 8px 28px rgba(26,92,232,.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(26,92,232,.5); }
+
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--gold2) 0%, var(--gold) 100%);
+  color: var(--night); font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px; font-weight: 800;
+  padding: 14px 28px; border-radius: 10px;
+  border: none; cursor: pointer; text-decoration: none;
+  transition: all .25s;
+  box-shadow: 0 8px 28px rgba(201,146,42,.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(201,146,42,.45); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.16);
+  color: #fff; font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px; font-weight: 600;
+  padding: 14px 28px; border-radius: 10px;
+  cursor: pointer; text-decoration: none;
+  transition: all .25s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.12); }
+
+/* ─────────────────────────────
+   HERO  — Full viewport dark
+───────────────────────────── */
+.hero {
+  min-height: 100svh;
+  background: var(--night);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+}
+
+/* Animated noise grain */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  opacity: .6; pointer-events: none;
+}
+/* Grid lines */
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(26,92,232,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,92,232,.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 30%, transparent 100%);
+}
+/* Glow orbs */
+.hero-orb { position: absolute; border-radius: 50%; pointer-events: none; }
+.orb-1 {
+  width: 900px; height: 900px;
+  background: radial-gradient(circle, rgba(26,92,232,.14) 0%, transparent 65%);
+  top: -350px; right: -250px;
+}
+.orb-2 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(201,146,42,.08) 0%, transparent 65%);
+  bottom: -150px; left: -150px;
+}
+.orb-3 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(5,150,105,.06) 0%, transparent 65%);
+  top: 30%; left: 30%;
+}
+
+/* Floating live cards */
+.flt-card {
+  position: absolute; z-index: 3;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.09);
+  backdrop-filter: blur(12px);
+  border-radius: 16px; padding: 14px 18px;
+  animation: floatY 7s ease-in-out infinite;
+}
+.flt-1 { top: 22%; right: 6%; animation-delay: 0s; }
+.flt-2 { top: 56%; right: 3%; animation-delay: 2.5s; }
+.flt-3 { bottom: 24%; right: 22%; animation-delay: 5s; }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+.hero-content { position: relative; z-index: 2; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(232,184,75,.3);
+  background: rgba(232,184,75,.07);
+  border-radius: 99px; padding: 6px 18px;
+  font-size: 11px; font-weight: 700; color: var(--gold2);
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 28px;
+}
+.hero-tag .live { width: 7px; height: 7px; background: #22C55E; border-radius: 50%; animation: pulse 1.8s ease-in-out infinite; }
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 7.5vw, 104px);
+  font-weight: 700;
+  color: #fff; line-height: .97;
+  letter-spacing: -.03em; margin-bottom: 28px;
+}
+.hero-h1 .italic { font-style: italic; color: var(--gold2); }
+.hero-h1 .outline {
+  -webkit-text-stroke: 1px rgba(255,255,255,.35);
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: rgba(255,255,255,.55); line-height: 1.75;
+  max-width: 500px; margin-bottom: 40px;
+}
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+  margin-top: 48px;
+}
+@media (max-width: 600px) { .hero-stats { grid-template-columns: repeat(2,1fr); } }
+.hstat {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px; padding: 18px 14px; text-align: center;
+}
+.hstat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 700;
+  color: #fff; line-height: 1;
+}
+.hstat-suf { color: var(--gold2); font-size: .75em; }
+.hstat-l { font-size: 11px; color: rgba(255,255,255,.38); margin-top: 4px; letter-spacing: .03em; }
+
+/* ─────────────────────────────
+   MARQUEE
+───────────────────────────── */
+.marq-outer {
+  background: var(--white); overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.marq-track {
+  display: flex; width: max-content;
+  animation: marqScroll 28s linear infinite;
+}
+.marq-track:hover { animation-play-state: paused; }
+@keyframes marqScroll { to { transform: translateX(-50%); } }
+.marq-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 28px; font-size: 13px; font-weight: 600;
+  color: var(--muted); white-space: nowrap;
+}
+.marq-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+/* ─────────────────────────────
+   SECTION PRIMITIVES
+───────────────────────────── */
+.sec { padding: 100px 0; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 768px) { .wrap { padding: 0 20px; } .sec { padding: 72px 0; } }
+
+.eyebrow {
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: var(--blue); border-radius: 1px; }
+
+.sec-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 700; color: var(--text);
+  line-height: 1.05; letter-spacing: -.025em;
+  margin-bottom: 16px;
+}
+.sec-h .em { color: var(--blue); font-style: italic; }
+.sec-h .gold { color: var(--gold); }
+.sec-sub { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 560px; margin: 0 auto; }
+
+.sec-light { background: var(--ice2); }
+.sec-white { background: var(--white); }
+.sec-dark { background: var(--night); }
+.sec-navy { background: var(--navy); }
+.sec-cream { background: var(--cream); }
+
+/* ─────────────────────────────
+   HOW IT WORKS
+───────────────────────────── */
+.step-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 32px;
+  position: relative; overflow: hidden;
+  transition: all .3s;
+}
+.step-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 16px 48px rgba(26,92,232,.1);
+  transform: translateY(-4px);
+}
+.step-card::before {
+  content: attr(data-num);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 96px; font-weight: 700;
+  color: var(--ice);
+  position: absolute; top: -10px; right: 20px;
+  line-height: 1; pointer-events: none;
+  transition: color .3s;
+}
+.step-card:hover::before { color: rgba(26,92,232,.08); }
+.step-ico { font-size: 32px; margin-bottom: 16px; display: block; }
+
+/* ─────────────────────────────
+   PRODUCT CARDS
+───────────────────────────── */
+.prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .prod-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 560px) { .prod-grid { grid-template-columns: 1fr; } }
+
+.prod-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 26px;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, border-color .3s;
+  group: true;
+}
+.prod-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--ice) 0%, rgba(26,92,232,.04) 100%);
+  opacity: 0; transition: opacity .3s;
+}
+.prod-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 20px 56px rgba(26,92,232,.12);
+  border-color: var(--blue);
+}
+.prod-card:hover::after { opacity: 1; }
+.prod-ico {
+  width: 54px; height: 54px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; transition: transform .3s; position: relative; z-index: 1;
+}
+.prod-card:hover .prod-ico { transform: rotate(-8deg) scale(1.1); }
+.prod-rate {
+  font-size: 10px; font-weight: 700; letter-spacing: .05em;
+  padding: 3px 10px; border-radius: 20px;
+  text-transform: uppercase; position: relative; z-index: 1;
+}
+.prod-arrow {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: var(--ice); display: flex; align-items: center; justify-content: center;
+  color: var(--blue); transition: all .3s; position: relative; z-index: 1;
+}
+.prod-card:hover .prod-arrow { background: var(--blue); color: #fff; transform: translate(3px,-3px); }
+
+/* ─────────────────────────────
+   ABOUT — editorial split
+───────────────────────────── */
+.about-dark-card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--night) 100%);
+  border-radius: 28px; overflow: hidden; position: relative;
+}
+.about-dark-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(26,92,232,.07) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+.aw-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 12px; padding: 16px;
+  transition: all .2s;
+}
+.aw-card:hover { background: rgba(255,255,255,.09); border-color: rgba(201,146,42,.3); }
+.about-metric {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 22px; text-align: center;
+  transition: all .25s;
+}
+.about-metric:hover { border-color: var(--blue); box-shadow: 0 8px 28px rgba(26,92,232,.08); }
+.about-metric-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 700; line-height: 1;
+}
+
+/* ─────────────────────────────
+   WHY US
+───────────────────────────── */
+.why-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 28px;
+  position: relative; overflow: hidden;
+  transition: all .3s;
+}
+.why-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--blue), var(--green));
+  transform: scaleY(0); transform-origin: bottom; transition: transform .3s;
+}
+.why-card:hover { border-color: rgba(26,92,232,.3); box-shadow: 0 14px 44px rgba(26,92,232,.09); transform: translateY(-4px); }
+.why-card:hover::before { transform: scaleY(1); }
+.why-ico-wrap { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 18px; }
+
+/* ─────────────────────────────
+   CALCULATOR
+───────────────────────────── */
+.calc-shell {
+  background: linear-gradient(135deg, #060C1E 0%, #0B1535 50%, #0D1E4A 100%);
+  border-radius: 28px; overflow: hidden; position: relative;
+}
+.calc-shell::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(26,92,232,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,92,232,.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.calc-shell::after {
+  content: '';
+  position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(26,92,232,.14) 0%, transparent 65%);
+  top: -200px; right: -150px; border-radius: 50%; pointer-events: none;
+}
+.calc-inner { position: relative; z-index: 1; padding: 52px; }
+@media (max-width: 768px) { .calc-inner { padding: 32px 24px; } }
+
+.calc-tab {
+  padding: 9px 18px; border-radius: 9px;
+  font-size: 12.5px; font-weight: 600;
+  border: 1px solid transparent; cursor: pointer;
+  background: transparent; color: rgba(255,255,255,.45);
+  transition: all .2s; white-space: nowrap;
+}
+.calc-tab.on {
+  background: rgba(26,92,232,.3);
+  border-color: rgba(26,92,232,.5); color: #fff;
+}
+.calc-tab:hover:not(.on) { color: rgba(255,255,255,.8); background: rgba(255,255,255,.05); }
+
+.range-row { margin-bottom: 28px; }
+.range-label {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.range-lbl { font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.45); letter-spacing: .07em; text-transform: uppercase; }
+.range-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--gold2); }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 4px; border-radius: 2px;
+  background: rgba(255,255,255,.1); outline: none; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px;
+  border-radius: 50%; background: linear-gradient(135deg, var(--gold2), var(--gold));
+  cursor: pointer; box-shadow: 0 4px 12px rgba(232,184,75,.5);
+  border: 2px solid rgba(255,255,255,.8); transition: transform .15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.25); }
+.range-ends { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: rgba(255,255,255,.2); }
+
+.res-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px; padding: 20px; text-align: center;
+}
+.res-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 3.5vw, 44px); font-weight: 700;
+  color: var(--gold2);
+}
+.res-sm { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 600; }
+.res-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 6px; }
+
+/* ─────────────────────────────
+   BANKS & NBFCS
+───────────────────────────── */
+.banks-section {
+  background: linear-gradient(160deg, #060C1F 0%, #0A1530 50%, #070D22 100%);
+  position: relative; overflow: hidden;
+}
+.banks-section::before {
+  content: '';
+  position: absolute; width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(26,92,232,.1) 0%, transparent 60%);
+  top: -200px; right: -200px; border-radius: 50%; pointer-events: none;
+}
+.banks-section::after {
+  content: '';
+  position: absolute; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201,146,42,.07) 0%, transparent 60%);
+  bottom: -100px; left: -100px; border-radius: 50%; pointer-events: none;
+}
+
+.bank-tally-card {
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px; padding: 28px; text-align: center;
+  transition: all .25s;
+}
+.bank-tally-card:hover { border-color: rgba(201,146,42,.3); transform: translateY(-3px); }
+.bank-tally-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 700; color: #fff; line-height: 1;
+}
+
+.bank-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 14px; padding: 16px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  transition: all .25s; cursor: default; text-align: center;
+}
+.bank-card:hover {
+  background: rgba(26,92,232,.15);
+  border-color: rgba(26,92,232,.4);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(26,92,232,.2);
+}
+.bank-name { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.65); line-height: 1.35; }
+.bank-cat { font-size: 9px; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; margin-top: 2px; }
+
+.filter-btn {
+  padding: 8px 20px; border-radius: 99px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,.12);
+  background: transparent; color: rgba(255,255,255,.5);
+  cursor: pointer; transition: all .2s;
+}
+.filter-btn.on { background: rgba(26,92,232,.3); border-color: rgba(26,92,232,.5); color: #fff; }
+.filter-btn:hover:not(.on) { color: rgba(255,255,255,.8); border-color: rgba(255,255,255,.25); }
+
+/* ─────────────────────────────
+   TESTIMONIALS
+───────────────────────────── */
+.testi-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 28px; transition: all .3s;
+}
+.testi-card:hover { border-color: var(--blue); box-shadow: 0 14px 44px rgba(26,92,232,.1); transform: translateY(-3px); }
+.stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; }
+.testi-avatar { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: #fff; flex-shrink: 0; }
+
+/* ─────────────────────────────
+   PARTNER SECTION
+───────────────────────────── */
+.partner-section {
+  background: linear-gradient(150deg, #05091A 0%, #09152F 55%, #0C1C42 100%);
+  position: relative; overflow: hidden;
+}
+.partner-section::after {
+  content: '';
+  position: absolute; width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(201,146,42,.08) 0%, transparent 65%);
+  top: -200px; right: -200px; border-radius: 50%; pointer-events: none;
+}
+.pform-glass {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(20px); border-radius: 24px;
+}
+.p-inp {
+  width: 100%; background: rgba(255,255,255,.07);
+  border: 1.5px solid rgba(255,255,255,.12);
+  border-radius: 11px; padding: 13px 16px;
+  color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px;
+  outline: none; transition: all .2s;
+}
+.p-inp::placeholder { color: rgba(255,255,255,.28); }
+.p-inp:focus { border-color: var(--gold2); background: rgba(255,255,255,.1); box-shadow: 0 0 0 3px rgba(232,184,75,.12); }
+.p-inp option { background: #0A1430; color: #fff; }
+.p-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.38); margin-bottom: 6px; display: block; }
+
+.perk-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 18px; transition: all .2s; }
+.perk-card:hover { background: rgba(255,255,255,.08); border-color: rgba(201,146,42,.25); }
+
+/* ─────────────────────────────
+   FAQ
+───────────────────────────── */
+.faq-item {
+  border: 1.5px solid var(--border); border-radius: 14px;
+  overflow: hidden; transition: border-color .2s;
+}
+.faq-item.open { border-color: var(--blue); }
+.faq-q {
+  padding: 20px 22px; display: flex; justify-content: space-between;
+  align-items: center; cursor: pointer;
+  font-weight: 600; font-size: 14.5px; gap: 14px;
+}
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .38s ease, padding .38s;
+  font-size: 14px; color: var(--muted); line-height: 1.75;
+  padding: 0 22px;
+}
+.faq-item.open .faq-a { max-height: 200px; padding: 0 22px 20px; }
+.faq-ic {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--ice); display: flex; align-items: center;
+  justify-content: center; color: var(--blue); flex-shrink: 0; transition: all .25s;
+}
+.faq-item.open .faq-ic { background: var(--blue); color: #fff; transform: rotate(45deg); }
+
+/* ─────────────────────────────
+   COUNTER STRIP
+───────────────────────────── */
+.counter-strip {
+  background: linear-gradient(135deg, #050A18 0%, #0A1430 100%);
+  position: relative; overflow: hidden;
+}
+.counter-strip::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(26,92,232,.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.cnt-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 28px 20px; text-align: center; }
+.cnt-n { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4.5vw, 56px); font-weight: 700; color: #fff; line-height: 1; }
+.cnt-suf { color: var(--gold2); font-size: .7em; }
+.cnt-l { font-size: 12px; color: rgba(255,255,255,.38); margin-top: 8px; letter-spacing: .03em; }
+
+/* ─────────────────────────────
+   FOOTER
+───────────────────────────── */
+footer { background: #030711; border-top: 1px solid rgba(26,92,232,.12); }
+.footer-link { font-size: 13px; color: rgba(255,255,255,.35); transition: color .2s; cursor: pointer; text-decoration: none; display: block; padding: 4px 0; }
+.footer-link:hover { color: rgba(255,255,255,.8); }
+
+/* ─────────────────────────────
+   MODAL
+───────────────────────────── */
+#modal-bg {
+  position: fixed; inset: 0; background: rgba(3,7,17,.88);
+  backdrop-filter: blur(12px); z-index: 2000;
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+#modal-bg.open { display: flex; }
+.modal-box {
+  background: #fff; border-radius: 24px;
+  width: 100%; max-width: 500px; max-height: 92vh;
+  overflow-y: auto; padding: 36px 32px;
+  position: relative;
+  animation: modalIn .32s cubic-bezier(.34,1.56,.64,1);
+  box-shadow: 0 50px 100px rgba(0,0,0,.5);
+}
+@keyframes modalIn { from { transform: translateY(40px) scale(.93); opacity: 0; } to { transform: none; opacity: 1; } }
+.m-inp {
+  width: 100%; border: 1.5px solid var(--border);
+  border-radius: 11px; padding: 12px 16px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+  background: var(--ice2); outline: none; transition: all .2s;
+}
+.m-inp:focus { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 3px rgba(26,92,232,.1); }
+.m-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 6px; display: block; }
+.m-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--ice); border: 1px solid rgba(26,92,232,.2);
+  border-radius: 99px; padding: 5px 16px;
+  font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600;
+  color: var(--blue); margin-bottom: 16px;
+}
+.m-submit {
+  width: 100%; background: linear-gradient(135deg, var(--blue), var(--cobalt));
+  color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px;
+  padding: 15px; border-radius: 12px; border: none; cursor: pointer;
+  transition: all .25s; box-shadow: 0 8px 28px rgba(26,92,232,.35);
+}
+.m-submit:hover { transform: translateY(-1px); box-shadow: 0 12px 36px rgba(26,92,232,.5); }
+.m-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+/* ─────────────────────────────
+   TOAST
+───────────────────────────── */
+#toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  min-width: 300px; max-width: 380px;
+  border-radius: 16px; padding: 16px 18px;
+  display: none; align-items: center; gap: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  animation: modalIn .3s ease;
+}
+#toast.show { display: flex; }
+#toast.ok { background: #ECFDF5; border: 2px solid #6EE7B7; color: #065F46; }
+#toast.err { background: #FEF2F2; border: 2px solid #FCA5A5; color: #991B1B; }
+
+/* ─────────────────────────────
+   SCROLL REVEAL
+───────────────────────────── */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+.rv.in { opacity: 1; transform: none; }
+.rv-l { opacity: 0; transform: translateX(-28px); transition: opacity .65s ease, transform .65s ease; }
+.rv-l.in { opacity: 1; transform: none; }
+.rv-r { opacity: 0; transform: translateX(28px); transition: opacity .65s ease, transform .65s ease; }
+.rv-r.in { opacity: 1; transform: none; }
+
+/* Gold divider line */
+.gold-line { height: 1px; background: linear-gradient(to right, transparent, var(--gold2), transparent); margin: 0 auto; opacity: .4; }
+</style>
+</head>
+<body>
+
+<!-- ── PRELOADER ── -->
+<div id="preloader">
+  <div class="pl-logo">Zynext <em>Partners</em></div>
+  <div class="pl-bar"><div class="pl-fill"></div></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAV
+══════════════════════════════════════════ -->
+<nav id="nav" class="top">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+          <path d="M3 12L12 4l9 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 10v8a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-text">Zynext <span>Partners</span></div>
+        <div class="brand-sub">DSA Platform</div>
+      </div>
+    </a>
+
+    <div class="nav-links hidden lg:flex">
+      <a class="nav-link" href="#home">Home</a>
+      <a class="nav-link" href="#products">Products</a>
+      <a class="nav-link" href="#calculator">EMI Calc</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#why-us">Why Us</a>
+      <a class="nav-link" href="#banks">Our Banks</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+    </div>
+
+    <div class="nav-actions hidden lg:flex">
+      <div class="nav-badge"><span class="dot"></span>247 Live Apps</div>
+      <button class="btn-nav" onclick="smoothTo('#partner')">Earn ₹1L / Month →</button>
+    </div>
+
+    <button id="ham-btn" class="lg:hidden" aria-label="Menu">
+      <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mob-menu">
+    <a class="mob-link" href="#home">Home</a>
+    <a class="mob-link" href="#products">Products</a>
+    <a class="mob-link" href="#calculator">EMI Calculator</a>
+    <a class="mob-link" href="#about">About Us</a>
+    <a class="mob-link" href="#why-us">Why Choose Us</a>
+    <a class="mob-link" href="#banks">Our Banks & NBFCs</a>
+    <a class="mob-link" href="#faq">FAQ</a>
+    <a class="mob-link" href="#partner">Partner Program</a>
+    <div style="margin-top:12px;"><button class="btn-gold w-full justify-center" onclick="smoothTo('#partner');closeMob()">💰 Earn ₹1L/Month</button></div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="home" class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+
+  <!-- Floating chips (desktop) -->
+  <div class="flt-card flt-1 hidden xl:block">
+    <div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:4px;">✅ Just Approved</div>
+    <div style="font-weight:700;color:#fff;font-size:13.5px;">Home Loan — ₹52 Lakh</div>
+    <div style="font-size:10px;color:#34D399;margin-top:3px;">Disbursed in 31 hours</div>
+  </div>
+  <div class="flt-card flt-2 hidden xl:block">
+    <div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:4px;">🔥 Active Partners Today</div>
+    <div style="font-weight:700;color:var(--gold2);font-size:14px;">312 DSAs Earning Live</div>
+  </div>
+  <div class="flt-card flt-3 hidden xl:block">
+    <div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:4px;">💸 Partner Payout</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-weight:700;color:#fff;font-size:15px;">₹94,500</div>
+    <div style="font-size:10px;color:rgba(255,255,255,.35);">This month · Surat</div>
+  </div>
+
+  <div class="wrap hero-content py-32 w-full">
+    <div style="max-width:680px;">
+      <div class="hero-tag">
+        <span class="live"></span>
+        India's #1 Trusted Loan DSA Platform
+      </div>
+      <h1 class="hero-h1">
+        Smarter<br/>
+        <span class="italic">Loans,</span><br/>
+        <span class="outline">Bigger Life.</span>
+      </h1>
+      <p class="hero-sub">Zynext Partners connects you to India's widest lending network — 250+ banks &amp; NBFCs. From home loans to business capital, guaranteed best rate, faster than ever.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px;">
+        <a href="#products" class="btn-primary">
+          Explore All Loans
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </a>
+        <a href="#calculator" class="btn-ghost">🧮 EMI Calculator</a>
+        <a href="#partner" class="btn-gold">💰 Earn ₹1L/Month</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n">₹800<span class="hstat-suf">Cr+</span></div><div class="hstat-l">Loans Disbursed</div></div>
+        <div class="hstat"><div class="hstat-n">250<span class="hstat-suf">+</span></div><div class="hstat-l">Banks & NBFCs</div></div>
+        <div class="hstat"><div class="hstat-n">50K<span class="hstat-suf">+</span></div><div class="hstat-l">Happy Clients</div></div>
+        <div class="hstat"><div class="hstat-n">98<span class="hstat-suf">%</span></div><div class="hstat-l">Approval Rate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── MARQUEE ── -->
+<div class="marq-outer">
+  <div class="marq-track" id="mq"></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════ -->
+<section class="sec sec-white">
+  <div class="wrap">
+    <div class="text-center mb-14 rv">
+      <div class="eyebrow" style="justify-content:center;">Simple 3-Step Process</div>
+      <h2 class="sec-h">Get Your Loan in<br/><em class="em">3 Easy Steps</em></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" class="max-lg:grid-cols-1">
+      <div class="step-card rv" data-num="01" style="transition-delay:.05s">
+        <span class="step-ico">📝</span>
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--cobalt));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;color:#fff;font-size:16px;margin-bottom:16px;">1</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;margin-bottom:10px;">Apply in 3 Minutes</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7;">Fill our secure online form — no branch visit, no paperwork yet. Just basic details and your loan requirement.</p>
+      </div>
+      <div class="step-card rv" data-num="02" style="transition-delay:.10s">
+        <span class="step-ico">🤝</span>
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--green),#047857);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;color:#fff;font-size:16px;margin-bottom:16px;">2</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;margin-bottom:10px;">Expert Matches You</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7;">Our advisor compares 250+ lenders instantly and presents you the absolute best rate for your profile.</p>
+      </div>
+      <div class="step-card rv" data-num="03" style="transition-delay:.15s">
+        <span class="step-ico">💰</span>
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--night);font-size:16px;margin-bottom:16px;">3</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;margin-bottom:10px;">Money in Account</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7;">Docs verified, loan approved, funds credited — often within 24–48 hours of your first application.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line" style="max-width:1280px;padding:0 32px;"></div>
+
+
+<!-- ══════════════════════════════════════════
+     PRODUCTS
+══════════════════════════════════════════ -->
+<section id="products" class="sec sec-light">
+  <div class="wrap">
+    <div class="text-center mb-14 rv">
+      <div class="eyebrow" style="justify-content:center;">All Loan Products</div>
+      <h2 class="sec-h">Find the Right Loan<br/><em class="em">for You</em></h2>
+      <p class="sec-sub mt-3">Click any card to apply. Our team responds within 2 hours.</p>
+    </div>
+    <div class="prod-grid" id="prod-grid"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     EMI CALCULATOR
+══════════════════════════════════════════ -->
+<section id="calculator" class="sec sec-white">
+  <div class="wrap">
+    <div class="text-center mb-14 rv">
+      <div class="eyebrow" style="justify-content:center;">Financial Tools</div>
+      <h2 class="sec-h">Smart <em class="em">EMI Calculator</em></h2>
+      <p class="sec-sub mt-3">Adjust sliders to instantly estimate your monthly instalment, interest breakup, and total payout.</p>
+    </div>
+    <div class="calc-shell rv">
+      <div class="calc-inner">
+        <!-- Loan type tabs -->
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;" id="ctabs">
+          <button class="calc-tab on" data-r="8.5">🏡 Home Loan</button>
+          <button class="calc-tab" data-r="10.5">💳 Personal Loan</button>
+          <button class="calc-tab" data-r="12">🏢 Business Loan</button>
+          <button class="calc-tab" data-r="8.7">🚘 Car Loan</button>
+          <button class="calc-tab" data-r="14">🎓 Education</button>
+          <button class="calc-tab" data-r="9.5">🏗️ LAP</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;" class="max-md:grid-cols-1" id="calc-grid">
+          <!-- Left: sliders -->
+          <div>
+            <div class="range-row">
+              <div class="range-label">
+                <span class="range-lbl">Loan Amount</span>
+                <span id="dAmt" class="range-val">₹25,00,000</span>
+              </div>
+              <input type="range" id="sAmt" min="100000" max="50000000" step="100000" value="2500000"/>
+              <div class="range-ends"><span>₹1L</span><span>₹5 Cr</span></div>
+            </div>
+            <div class="range-row">
+              <div class="range-label">
+                <span class="range-lbl">Tenure</span>
+                <span id="dTen" class="range-val">20 Years</span>
+              </div>
+              <input type="range" id="sTen" min="1" max="30" step="1" value="20"/>
+              <div class="range-ends"><span>1 Year</span><span>30 Years</span></div>
+            </div>
+            <div class="range-row">
+              <div class="range-label">
+                <span class="range-lbl">Interest Rate p.a.</span>
+                <span id="dRate" class="range-val">8.5%</span>
+              </div>
+              <input type="range" id="sRate" min="6" max="24" step="0.1" value="8.5"/>
+              <div class="range-ends"><span>6%</span><span>24%</span></div>
+            </div>
+            <!-- Summary bars -->
+            <div style="margin-top:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:14px;">Repayment Breakdown</div>
+              <div style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <span style="font-size:12px;color:rgba(255,255,255,.55);">Principal</span>
+                  <span id="bPrin" class="mono" style="font-size:12px;color:#60A5FA;font-weight:600;">₹25.0L</span>
+                </div>
+                <div style="height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;">
+                  <div id="barP" style="height:100%;background:linear-gradient(90deg,#3B82F6,#60A5FA);border-radius:3px;width:48%;transition:width .5s ease;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <span style="font-size:12px;color:rgba(255,255,255,.55);">Interest</span>
+                  <span id="bInt" class="mono" style="font-size:12px;color:#F87171;font-weight:600;">₹27.1L</span>
+                </div>
+                <div style="height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;">
+                  <div id="barI" style="height:100%;background:linear-gradient(90deg,#EF4444,#F87171);border-radius:3px;width:52%;transition:width .5s ease;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: results -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="res-card" style="border-color:rgba(232,184,75,.25);background:rgba(232,184,75,.07);">
+              <div class="res-label">Monthly EMI</div>
+              <div class="res-big" id="rEMI">₹21,695</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:6px;">Payable every month for <span id="rMonths">240</span> months</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="res-card">
+                <div class="res-label">Principal</div>
+                <div class="res-sm" style="color:#93C5FD;" id="rPrin">₹25.0L</div>
+              </div>
+              <div class="res-card">
+                <div class="res-label">Total Interest</div>
+                <div class="res-sm" style="color:#F87171;" id="rInt">₹27.1L</div>
+              </div>
+            </div>
+            <div class="res-card" style="border-color:rgba(52,211,153,.2);background:rgba(52,211,153,.06);">
+              <div class="res-label">Total Payment</div>
+              <div class="res-sm" style="color:#34D399;" id="rTot">₹52.1L</div>
+            </div>
+            <!-- Donut -->
+            <div class="res-card" style="display:flex;align-items:center;gap:18px;text-align:left;">
+              <canvas id="dnut" width="110" height="110" style="flex-shrink:0;"></canvas>
+              <div>
+                <div style="font-size:11px;color:rgba(255,255,255,.3);margin-bottom:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">Split</div>
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px;">
+                  <span style="width:9px;height:9px;border-radius:2px;background:#3B82F6;flex-shrink:0;"></span>
+                  <span style="font-size:12px;color:rgba(255,255,255,.6);">Principal <b id="pPct" style="color:#fff;margin-left:3px;">48%</b></span>
+                </div>
+                <div style="display:flex;align-items:center;gap:7px;">
+                  <span style="width:9px;height:9px;border-radius:2px;background:#F87171;flex-shrink:0;"></span>
+                  <span style="font-size:12px;color:rgba(255,255,255,.6);">Interest <b id="iPct" style="color:#fff;margin-left:3px;">52%</b></span>
+                </div>
+              </div>
+            </div>
+            <a href="#products" class="btn-gold" style="justify-content:center;margin-top:4px;">Apply for This Loan →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     ABOUT US
+══════════════════════════════════════════ -->
+<section id="about" class="sec sec-light">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;" class="max-lg:grid-cols-1">
+      <!-- Left -->
+      <div class="rv-l">
+        <div class="eyebrow">About Us</div>
+        <h2 class="sec-h" style="text-align:left;">We Are<br/><em class="em">Zynext Partners</em></h2>
+        <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:20px;">Founded in 2019, Zynext Partners is an RBI-compliant Direct Selling Agent platform that has reimagined how Indians access credit. We operate as the most transparent, fastest, and widest-reach loan intermediary in the country.</p>
+        <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:20px;">Our network spans 50+ cities and 250+ banking partnerships — from SBI to Bajaj Finance — ensuring every customer gets the absolute best rate for their unique financial profile.</p>
+        <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:36px;">With 200+ certified loan advisors and a fully digital process, we've disbursed over ₹800 Crore in loans while maintaining a 98% customer satisfaction rating year over year.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="about-metric"><div class="about-metric-n" style="color:var(--blue);">2019</div><div style="font-size:12px;color:var(--muted);margin-top:5px;">Year Founded</div></div>
+          <div class="about-metric"><div class="about-metric-n" style="color:var(--green);">50+</div><div style="font-size:12px;color:var(--muted);margin-top:5px;">Cities Active</div></div>
+          <div class="about-metric"><div class="about-metric-n" style="color:var(--gold);">200+</div><div style="font-size:12px;color:var(--muted);margin-top:5px;">Certified Advisors</div></div>
+          <div class="about-metric"><div class="about-metric-n" style="color:var(--red);">RBI</div><div style="font-size:12px;color:var(--muted);margin-top:5px;">Compliant & Registered</div></div>
+        </div>
+      </div>
+      <!-- Right -->
+      <div class="rv-r">
+        <div class="about-dark-card">
+          <div style="position:relative;z-index:1;padding:36px;">
+            <div style="font-size:40px;margin-bottom:16px;">🏆</div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#fff;margin-bottom:6px;">Awards & Recognition</h3>
+            <p style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:24px;">Recognised by India's top financial institutions for excellence in DSA operations.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="aw-card"><div style="font-weight:700;font-size:13.5px;color:#fff;">Best DSA Platform 2024</div><div style="font-size:11.5px;color:rgba(255,255,255,.38);margin-top:2px;">India FinTech Awards</div></div>
+              <div class="aw-card"><div style="font-weight:700;font-size:13.5px;color:#fff;">Top 10 Loan Aggregator — 2024</div><div style="font-size:11.5px;color:rgba(255,255,255,.38);margin-top:2px;">Banking & Finance India</div></div>
+              <div class="aw-card"><div style="font-weight:700;font-size:13.5px;color:#fff;">Best Customer Experience Award</div><div style="font-size:11.5px;color:rgba(255,255,255,.38);margin-top:2px;">BFSI Excellence Awards 2023</div></div>
+              <div class="aw-card"><div style="font-weight:700;font-size:13.5px;color:#fff;">ISO 9001:2015 Certified</div><div style="font-size:11.5px;color:rgba(255,255,255,.38);margin-top:2px;">Quality Management System</div></div>
+            </div>
+            <div style="margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;">Our Lending Network</div>
+              <div style="font-size:22px;letter-spacing:6px;">🏛️💙💚🟡🔴</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     WHY CHOOSE US
+══════════════════════════════════════════ -->
+<section id="why-us" class="sec sec-white">
+  <div class="wrap">
+    <div class="text-center mb-14 rv">
+      <div class="eyebrow" style="justify-content:center;">Why Choose Us</div>
+      <h2 class="sec-h">The <em class="em">Zynext</em> Advantage</h2>
+      <p class="sec-sub mt-3">Six pillars that make us India's most trusted loan DSA — year after year.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" id="why-grid"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     COUNTER STRIP
+══════════════════════════════════════════ -->
+<section class="counter-strip py-16">
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+      <div class="cnt-card rv" style="transition-delay:.00s"><div class="cnt-n"><span class="ctr" data-t="800">0</span><span class="cnt-suf">Cr+</span></div><div class="cnt-l">Loans Disbursed (₹)</div></div>
+      <div class="cnt-card rv" style="transition-delay:.08s"><div class="cnt-n"><span class="ctr" data-t="250">0</span><span class="cnt-suf">+</span></div><div class="cnt-l">Banking Partners</div></div>
+      <div class="cnt-card rv" style="transition-delay:.16s"><div class="cnt-n"><span class="ctr" data-t="50000">0</span><span class="cnt-suf">+</span></div><div class="cnt-l">Happy Customers</div></div>
+      <div class="cnt-card rv" style="transition-delay:.24s"><div class="cnt-n"><span class="ctr" data-t="98">0</span><span class="cnt-suf">%</span></div><div class="cnt-l">Approval Rate</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     BANKS & NBFCS — 250+
+══════════════════════════════════════════ -->
+<section id="banks" class="banks-section py-20">
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div class="text-center mb-12 rv">
+      <div class="eyebrow" style="justify-content:center;color:var(--gold2);">Our Lending Network</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,60px);font-weight:700;color:#fff;letter-spacing:-.025em;line-height:1.05;margin-bottom:16px;">
+        We Partner with<br/><em style="color:var(--gold2);">250+ Banks</em> & NBFCs
+      </h2>
+      <p style="font-size:15.5px;color:rgba(255,255,255,.42);max-width:540px;margin:0 auto;line-height:1.7;">India's widest lending network — guaranteeing you the most competitive rates across every lender category.</p>
+    </div>
+
+    <!-- Tally -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:700px;margin:0 auto 40px;" class="rv">
+      <div class="bank-tally-card" style="background:rgba(255,255,255,.04);">
+        <div class="bank-tally-n" style="color:var(--gold2);">40+</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:6px;font-weight:600;">Public Sector Banks</div>
+      </div>
+      <div class="bank-tally-card" style="background:rgba(255,255,255,.04);">
+        <div class="bank-tally-n" style="color:#93C5FD;">80+</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:6px;font-weight:600;">Private Banks</div>
+      </div>
+      <div class="bank-tally-card" style="background:rgba(255,255,255,.04);">
+        <div class="bank-tally-n" style="color:#6EE7B7;">130+</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:6px;font-weight:600;">NBFCs & HFCs</div>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px;">
+      <button class="filter-btn on" onclick="filterB('all',this)">All (250+)</button>
+      <button class="filter-btn" onclick="filterB('pub',this)">Public Banks</button>
+      <button class="filter-btn" onclick="filterB('pvt',this)">Private Banks</button>
+      <button class="filter-btn" onclick="filterB('nbfc',this)">NBFCs</button>
+      <button class="filter-btn" onclick="filterB('hfc',this)">HFCs</button>
+      <button class="filter-btn" onclick="filterB('sfb',this)">Small Finance Banks</button>
+    </div>
+
+    <div id="banks-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;" class="rv"></div>
+    <p style="text-align:center;color:rgba(255,255,255,.22);font-size:13px;margin-top:20px;">+ 150 more partner institutions across India not shown above</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section class="sec sec-light">
+  <div class="wrap">
+    <div class="text-center mb-14 rv">
+      <div class="eyebrow" style="justify-content:center;">Customer Stories</div>
+      <h2 class="sec-h">Real People.<br/><em class="em">Real Results.</em></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" id="testi-grid"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════ -->
+<section id="faq" class="sec sec-white">
+  <div class="wrap">
+    <div class="text-center mb-14 rv">
+      <div class="eyebrow" style="justify-content:center;">Got Questions?</div>
+      <h2 class="sec-h">Frequently Asked <em class="em">Questions</em></h2>
+    </div>
+    <div id="faq-list" style="display:flex;flex-direction:column;gap:10px;max-width:800px;margin:0 auto;"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     PARTNER SECTION
+══════════════════════════════════════════ -->
+<section id="partner" class="partner-section py-24">
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;" class="max-lg:grid-cols-1">
+      <!-- Left -->
+      <div>
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold2);margin-bottom:16px;">Channel Partner Program</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.5vw,56px);font-weight:700;color:#fff;letter-spacing:-.025em;line-height:1.05;margin-bottom:20px;">
+          Become a Partner<br/>with <em style="color:var(--gold2);">Zynext Partners</em><br/>and Earn
+        </h2>
+        <div style="background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--night);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(22px,2.5vw,32px);border-radius:14px;display:inline-block;padding:14px 26px;margin-bottom:28px;letter-spacing:-.01em;">
+          ₹50,000 – ₹1,00,000 / Month
+        </div>
+        <p style="font-size:15px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:32px;max-width:440px;">Join 1,200+ active DSA partners earning transformational income. You refer, we process, you earn — zero investment, zero targets.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="perk-card"><div style="font-size:24px;margin-bottom:8px;">💸</div><div style="font-weight:700;color:#fff;font-size:13.5px;margin-bottom:3px;">Up to 2% Payout</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Per disbursed loan</div></div>
+          <div class="perk-card"><div style="font-size:24px;margin-bottom:8px;">📊</div><div style="font-weight:700;color:#fff;font-size:13.5px;margin-bottom:3px;">Live Dashboard</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Track leads & payouts</div></div>
+          <div class="perk-card"><div style="font-size:24px;margin-bottom:8px;">🤝</div><div style="font-weight:700;color:#fff;font-size:13.5px;margin-bottom:3px;">Dedicated RM</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Personal support always</div></div>
+          <div class="perk-card"><div style="font-size:24px;margin-bottom:8px;">🚀</div><div style="font-weight:700;color:#fff;font-size:13.5px;margin-bottom:3px;">No Targets</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Earn at your own pace</div></div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="pform-glass rv-r" style="padding:36px;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#fff;margin-bottom:6px;">Apply to Join</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:24px;">Our team contacts you within 24 hours.</p>
+        <form id="pform">
+          <div style="margin-bottom:14px;"><label class="p-lbl">Full Name *</label><input id="pn" type="text" placeholder="Your full name" class="p-inp" required/></div>
+          <div style="margin-bottom:14px;"><label class="p-lbl">Mobile *</label><input id="pm" type="tel" placeholder="10-digit mobile" maxlength="10" class="p-inp" required/></div>
+          <div style="margin-bottom:14px;"><label class="p-lbl">City *</label><input id="pc" type="text" placeholder="Your city" class="p-inp" required/></div>
+          <div style="margin-bottom:22px;">
+            <label class="p-lbl">Profession *</label>
+            <select id="pp" class="p-inp" required>
+              <option value="" disabled selected>Select profession</option>
+              <option>Financial Advisor</option><option>Insurance Agent</option><option>Real Estate Agent</option>
+              <option>CA / Accountant</option><option>Bank Employee</option><option>Freelancer / DSA</option>
+              <option>Business Owner</option><option>Other</option>
+            </select>
+          </div>
+          <button type="submit" id="pbtn" style="width:100%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--night);font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:15px;padding:15px;border-radius:12px;border:none;cursor:pointer;transition:all .25s;box-shadow:0 8px 28px rgba(232,184,75,.3);">
+            🚀 Start Earning with Zynext Partners
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="wrap" style="padding-top:64px;padding-bottom:32px;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:48px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+          <div class="brand-mark"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M3 12L12 4l9 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M5 10v8a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <div><div class="brand-text">Zynext <span>Partners</span></div><div class="brand-sub">India's Trusted DSA Platform</div></div>
+        </div>
+        <p style="font-size:13.5px;color:rgba(255,255,255,.32);line-height:1.75;max-width:320px;margin-bottom:18px;">India's fastest-growing loan DSA platform. Connecting 50,000+ borrowers to 250+ banks & NBFCs across 50+ cities since 2019.</p>
+        <div style="font-size:12.5px;color:rgba(255,255,255,.3);line-height:2;">
+          <div>📞 +91 98765 43210</div>
+          <div>📧 hello@zynextpartners.com</div>
+          <div>📍 Ahmedabad, Gujarat 380001</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:16px;">Products</div>
+        <a class="footer-link" href="#products">Home Loan</a>
+        <a class="footer-link" href="#products">Personal Loan</a>
+        <a class="footer-link" href="#products">Business Loan</a>
+        <a class="footer-link" href="#products">Machinery Loan</a>
+        <a class="footer-link" href="#products">Education Loan</a>
+        <a class="footer-link" href="#products">Loan Against Property</a>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:16px;">Company</div>
+        <a class="footer-link" href="#about">About Us</a>
+        <a class="footer-link" href="#why-us">Why Choose Us</a>
+        <a class="footer-link" href="#partner">Partner Program</a>
+        <a class="footer-link" href="#calculator">EMI Calculator</a>
+        <a class="footer-link" href="#banks">Our Banks</a>
+        <a class="footer-link" href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div style="height:1px;background:rgba(255,255,255,.06);margin-bottom:24px;"></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <p style="font-size:12px;color:rgba(255,255,255,.25);">© 2025 Zynext Partners Pvt. Ltd. All Rights Reserved. | RBI Registered DSA | ISO 9001:2015 | NBFC Compliant</p>
+      <div style="display:flex;gap:20px;">
+        <span class="footer-link">Privacy Policy</span>
+        <span class="footer-link">Terms of Use</span>
+        <span class="footer-link">Disclaimer</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+     MODAL
+══════════════════════════════════════════ -->
+<div id="modal-bg">
+  <div class="modal-box">
+    <button id="modal-close" style="position:absolute;top:14px;right:14px;background:var(--ice2);border:none;border-radius:10px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#9CA3AF;transition:all .2s;" onmouseenter="this.style.background='#E5EEFF'" onmouseleave="this.style.background='var(--ice2)'">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="m-badge" id="mbadge">🏡 Home Loan</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:4px;">Get a Free Quote</h3>
+    <p style="font-size:13px;color:#9CA3AF;margin-bottom:24px;">Our expert calls you within 2 business hours.</p>
+    <form id="lform">
+      <input type="hidden" id="ltype"/>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div style="grid-column:span 2;"><label class="m-lbl">Full Name *</label><input id="ln" type="text" placeholder="Rahul Sharma" class="m-inp" required/></div>
+        <div><label class="m-lbl">Mobile *</label><input id="lm" type="tel" placeholder="9876543210" maxlength="10" class="m-inp" required/></div>
+        <div><label class="m-lbl">City *</label><input id="lc" type="text" placeholder="Ahmedabad" class="m-inp" required/></div>
+        <div style="grid-column:span 2;"><label class="m-lbl">Email *</label><input id="le" type="email" placeholder="you@email.com" class="m-inp" required/></div>
+        <div style="grid-column:span 2;"><label class="m-lbl">Loan Amount (₹) *</label><input id="la" type="number" placeholder="e.g. 2500000" min="10000" class="m-inp" required/></div>
+      </div>
+      <button type="submit" id="lbtn" class="m-submit">Get Free Consultation →</button>
+      <p style="text-align:center;font-size:11px;color:#D1D5DB;margin-top:10px;">🔒 Secure. No spam. No hidden charges.</p>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">
+  <span id="tico" style="font-size:20px;flex-shrink:0;"></span>
+  <div><div id="ttl" style="font-weight:700;font-size:13.5px;margin-bottom:2px;"></div><div id="tmsg" style="font-size:12.5px;opacity:.75;"></div></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ════════ DATA ════════ */
+const PRODS = [
+  {title:'Home Loan',       ico:'🏡', bg:'#EBF5FF', c:'#1A5CE8', rate:'From 8.5%',  tag:'Most Popular', desc:'Finance your dream home with the best rate across 250+ lenders and flexible tenures up to 30 years.'},
+  {title:'Personal Loan',   ico:'💳', bg:'#FFF8EE', c:'#C27A1A', rate:'From 10.5%', tag:'Instant',      desc:'Up to ₹50L for any purpose — no collateral, minimal documentation, same-day processing.'},
+  {title:'Business Loan',   ico:'🏢', bg:'#EDFAF4', c:'#059669', rate:'From 12%',   tag:'Fast Track',   desc:'Working capital or expansion loans approved in 48 hours for eligible businesses.'},
+  {title:'Machinery Loan',  ico:'⚙️', bg:'#F6F2FF', c:'#7C3AED', rate:'From 11%',   tag:'Asset-Backed', desc:'Upgrade your manufacturing setup with asset-backed machinery finance at competitive rates.'},
+  {title:'Education Loan',  ico:'🎓', bg:'#ECFEFF', c:'#0E7490', rate:'From 9%',    tag:'Study Abroad', desc:'100% tuition coverage for India\'s top institutes or abroad, with a moratorium period.'},
+  {title:'Credit Card',     ico:'💎', bg:'#FFF1F5', c:'#C8184A', rate:'Lifetime Free',tag:'Rewards',   desc:'Premium credit cards with best cashback, travel miles, and zero annual fee options.'},
+  {title:'New Car Loan',    ico:'🚘', bg:'#EEF5FF', c:'#1D4ED8', rate:'From 8.7%',  tag:'100% Funding', desc:'Drive home your dream car with up to 100% on-road price financing and flexible tenure.'},
+  {title:'Used Car Loan',   ico:'🚗', bg:'#FFFBEB', c:'#B45309', rate:'From 11.5%', tag:'Quick',       desc:'Buy a certified pre-owned vehicle with fast approvals and flexible down-payment options.'},
+  {title:'Loan Against Property', ico:'🏗️', bg:'#F0FDF5', c:'#15803D', rate:'From 9.5%', tag:'High Value', desc:'Unlock your property equity for large financial needs at some of the lowest market rates.'},
+];
+
+const WHY_DATA = [
+  {ico:'⚡', bg:'#FEFCE8', h:'Lightning Approvals',   d:'In-principle approval in as little as 4 hours. Full disbursal within 24–48 hours for most loan types across our network.'},
+  {ico:'🔍', bg:'#EFF6FF', h:'Best Rate Guarantee',   d:'We compare 250+ lenders simultaneously. Find a better rate and we\'ll match it — no questions asked, no fees.'},
+  {ico:'🔒', bg:'#F0FDF5', h:'Bank-Grade Security',   d:'256-bit SSL encryption and RBI-compliant data protocols. Your data is never sold to third parties.'},
+  {ico:'🎯', bg:'#FFF7ED', h:'Zero Hidden Charges',   d:'100% transparent fee structure. The rate we quote is exactly what you pay — no processing surprises.'},
+  {ico:'🤝', bg:'#F5F3FF', h:'Dedicated Loan Expert', d:'A personal loan manager handles your case from application to disbursal — reachable via call, WhatsApp, or email.'},
+  {ico:'📱', bg:'#FFF1F5', h:'100% Digital Process',  d:'Apply, upload documents, track status — all from your phone. Zero branch visits or physical signatures required.'},
+];
+
+const BANKS = [
+  // Public
+  {n:'State Bank of India', e:'🏛️', t:'pub'},
+  {n:'Bank of Baroda',      e:'🏦', t:'pub'},
+  {n:'Punjab National',     e:'🏦', t:'pub'},
+  {n:'Canara Bank',         e:'🏦', t:'pub'},
+  {n:'Union Bank',          e:'🏦', t:'pub'},
+  {n:'Bank of India',       e:'🏦', t:'pub'},
+  {n:'Indian Bank',         e:'🏦', t:'pub'},
+  {n:'Central Bank',        e:'🏦', t:'pub'},
+  {n:'UCO Bank',            e:'🏦', t:'pub'},
+  {n:'Bank of Maharashtra', e:'🏦', t:'pub'},
+  {n:'Punjab & Sind',       e:'🏦', t:'pub'},
+  {n:'Indian Overseas',     e:'🏦', t:'pub'},
+  // Private
+  {n:'HDFC Bank',           e:'💙', t:'pvt'},
+  {n:'ICICI Bank',          e:'💙', t:'pvt'},
+  {n:'Axis Bank',           e:'💙', t:'pvt'},
+  {n:'Kotak Mahindra',      e:'💙', t:'pvt'},
+  {n:'Yes Bank',            e:'💙', t:'pvt'},
+  {n:'IndusInd Bank',       e:'💙', t:'pvt'},
+  {n:'Federal Bank',        e:'💙', t:'pvt'},
+  {n:'RBL Bank',            e:'💙', t:'pvt'},
+  {n:'IDFC First Bank',     e:'💙', t:'pvt'},
+  {n:'South Indian Bank',   e:'💙', t:'pvt'},
+  {n:'Karur Vysya Bank',    e:'💙', t:'pvt'},
+  {n:'City Union Bank',     e:'💙', t:'pvt'},
+  // NBFCs
+  {n:'Bajaj Finance',       e:'💚', t:'nbfc'},
+  {n:'Tata Capital',        e:'💚', t:'nbfc'},
+  {n:'L&T Finance',         e:'💚', t:'nbfc'},
+  {n:'Piramal Finance',     e:'💚', t:'nbfc'},
+  {n:'HDB Financial',       e:'💚', t:'nbfc'},
+  {n:'Shriram Finance',     e:'💚', t:'nbfc'},
+  {n:'Muthoot Finance',     e:'💚', t:'nbfc'},
+  {n:'Manappuram',          e:'💚', t:'nbfc'},
+  {n:'Aditya Birla',        e:'💚', t:'nbfc'},
+  {n:'Hero FinCorp',        e:'💚', t:'nbfc'},
+  {n:'IIFL Finance',        e:'💚', t:'nbfc'},
+  {n:'Cholamandalam',       e:'💚', t:'nbfc'},
+  {n:'Sundaram Finance',    e:'💚', t:'nbfc'},
+  {n:'Fullerton India',     e:'💚', t:'nbfc'},
+  // HFCs
+  {n:'HDFC Ltd',            e:'🟡', t:'hfc'},
+  {n:'LIC Housing',         e:'🟡', t:'hfc'},
+  {n:'PNB Housing',         e:'🟡', t:'hfc'},
+  {n:'GIC Housing',         e:'🟡', t:'hfc'},
+  {n:'Can Fin Homes',       e:'🟡', t:'hfc'},
+  {n:'Indiabulls HFL',      e:'🟡', t:'hfc'},
+  {n:'Repco Home Finance',  e:'🟡', t:'hfc'},
+  {n:'AHF',                 e:'🟡', t:'hfc'},
+  // Small Finance Banks
+  {n:'AU Small Finance',    e:'🔵', t:'sfb'},
+  {n:'Equitas SFB',         e:'🔵', t:'sfb'},
+  {n:'Ujjivan SFB',         e:'🔵', t:'sfb'},
+  {n:'Jana SFB',            e:'🔵', t:'sfb'},
+  {n:'ESAF SFB',            e:'🔵', t:'sfb'},
+  {n:'Suryoday SFB',        e:'🔵', t:'sfb'},
+];
+
+const TESTIS = [
+  {n:'Ankit Sharma',  city:'Ahmedabad', loan:'Home Loan ₹52L',     s:5, t:'"Got my home loan approved in 36 hours! Zynext\'s team found me a rate 0.4% lower than my own bank was offering. Saved lakhs over the tenure. Absolutely world-class service."'},
+  {n:'Priya Mehta',   city:'Mumbai',    loan:'Business Loan ₹22L',  s:5, t:'"My business loan was stuck at another DSA for three months. Zynext Partners resolved everything in just 4 days. Their lender connections are truly unmatched across India."'},
+  {n:'Rohan Patel',   city:'Surat',     loan:'Car Loan ₹9.5L',      s:5, t:'"Zero paperwork hassle, completely transparent pricing, and the final EMI exactly matched the estimate. Not a single surprise charge. Will recommend to every friend and family member."'},
+];
+
+const FAQS_DATA = [
+  {q:'What documents are required to apply for a loan?', a:'Basic KYC (Aadhaar + PAN), income proof (2 years salary slips or ITR), 6-month bank statements, and property documents for secured loans. Our team sends a customised checklist for your specific loan type.'},
+  {q:'How quickly is a loan approved and disbursed?',    a:'In-principle approval happens within 4 hours of application. Full disbursement typically takes 24–72 hours depending on lender and loan type. Our fastest record is 18 hours from application to credit.'},
+  {q:'Is there any fee for applying through Zynext Partners?', a:'Absolutely zero fees for all applicants. Our platform is completely free for borrowers. We earn a referral commission from the lending institution only after your loan is fully disbursed.'},
+  {q:'Can I become a DSA partner without finance experience?', a:'Yes! Many of our top earners come from real estate, insurance, and completely unrelated fields. We provide full onboarding, training, and ongoing support. A strong personal network is all you need to start.'},
+  {q:'What is the minimum eligibility for a personal loan?',   a:'Age 21–60, monthly income ≥ ₹15,000, active salary account or 1+ year business operations, and a CIBIL score above 650. Our advisors assess the complete picture for the best match.'},
+  {q:'Is my personal data fully secure with Zynext Partners?', a:'Yes. We use 256-bit SSL encryption and follow all RBI data privacy guidelines strictly. Your data is shared only with the lender you choose — never sold or shared with any third party.'},
+];
+
+const LENDERS_MARQ = ['🏛️ SBI', '💙 HDFC Bank', '💙 ICICI Bank', '💙 Axis Bank', '💙 Kotak Mahindra', '💚 Bajaj Finance', '💚 Tata Capital', '🏦 Bank of Baroda', '💚 L&T Finance', '🏦 Canara Bank', '💚 Piramal Finance', '🏦 Union Bank', '💚 IIFL Finance', '🏦 PNB', '💚 Cholamandalam', '🟡 HDFC Ltd', '🟡 LIC Housing', '🏦 Indian Bank'];
+
+/* ════════ MARQUEE ════════ */
+const mq = document.getElementById('mq');
+[...LENDERS_MARQ, ...LENDERS_MARQ].forEach(l => {
+  mq.innerHTML += `<div class="marq-item"><span class="marq-dot"></span>${l}</div>`;
+});
+
+/* ════════ PRODUCTS ════════ */
+const pg = document.getElementById('prod-grid');
+PRODS.forEach((p, i) => {
+  const el = document.createElement('div');
+  el.className = 'prod-card rv';
+  el.style.transitionDelay = `${i * 0.055}s`;
+  el.innerHTML = `
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;position:relative;z-index:1;">
+      <div class="prod-ico" style="background:${p.bg}">${p.ico}</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+        <span class="prod-rate" style="background:${p.bg};color:${p.c}">${p.rate}</span>
+        <span style="font-size:9px;font-weight:700;background:var(--ice2);color:var(--muted);padding:2px 9px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase;">${p.tag}</span>
+      </div>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:8px;position:relative;z-index:1;">${p.title}</h3>
+    <p style="font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:20px;position:relative;z-index:1;">${p.desc}</p>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);position:relative;z-index:1;">
+      <span style="font-size:11px;color:#94A3B8;font-weight:600;">⚡ Quick Approval</span>
+      <div class="prod-arrow"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>`;
+  el.onclick = () => openModal(p.title, p.ico);
+  pg.appendChild(el);
+});
+
+/* ════════ WHY US ════════ */
+const wg = document.getElementById('why-grid');
+WHY_DATA.forEach((w, i) => {
+  const el = document.createElement('div');
+  el.className = 'why-card rv';
+  el.style.transitionDelay = `${i * 0.07}s`;
+  el.innerHTML = `
+    <div class="why-ico-wrap" style="background:${w.bg}">${w.ico}</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:10px;">${w.h}</h3>
+    <p style="font-size:14px;color:var(--muted);line-height:1.7;">${w.d}</p>`;
+  wg.appendChild(el);
+});
+
+/* ════════ BANKS ════════ */
+let activeFilter = 'all';
+function filterB(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderBanks();
+}
+const CAT_COLORS = { pub:'#FCD34D', pvt:'#93C5FD', nbfc:'#6EE7B7', hfc:'#FCA5A5', sfb:'#C4B5FD' };
+const CAT_LABEL  = { pub:'Public', pvt:'Private', nbfc:'NBFC', hfc:'HFC', sfb:'SFB' };
+function renderBanks() {
+  const g = document.getElementById('banks-grid');
+  g.innerHTML = '';
+  const list = activeFilter === 'all' ? BANKS : BANKS.filter(b => b.t === activeFilter);
+  list.forEach(b => {
+    const el = document.createElement('div');
+    el.className = 'bank-card rv';
+    el.innerHTML = `
+      <span style="font-size:24px;">${b.e}</span>
+      <div class="bank-name">${b.n}</div>
+      <div class="bank-cat" style="color:${CAT_COLORS[b.t] || '#9CA3AF'}">${CAT_LABEL[b.t] || ''}</div>`;
+    g.appendChild(el);
+  });
+  observeReveal();
+}
+renderBanks();
+
+/* ════════ TESTIMONIALS ════════ */
+const tg = document.getElementById('testi-grid');
+const avatarBGs = ['linear-gradient(135deg,#1A5CE8,#0B3B99)', 'linear-gradient(135deg,#059669,#047857)', 'linear-gradient(135deg,#D97706,#B45309)'];
+TESTIS.forEach((t, i) => {
+  const el = document.createElement('div');
+  el.className = 'testi-card rv';
+  el.style.transitionDelay = `${i * 0.08}s`;
+  el.innerHTML = `
+    <div class="stars">${'★'.repeat(t.s)}</div>
+    <p style="font-size:14px;color:#374151;line-height:1.78;margin:14px 0 20px;font-style:italic;">${t.t}</p>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="testi-avatar" style="background:${avatarBGs[i]}">${t.n[0]}</div>
+      <div>
+        <div style="font-weight:700;font-size:14px;color:var(--text);">${t.n}</div>
+        <div style="font-size:12px;color:#9CA3AF;margin-top:1px;">${t.city} · ${t.loan}</div>
+      </div>
+    </div>`;
+  tg.appendChild(el);
+});
+
+/* ════════ FAQ ════════ */
+const fl = document.getElementById('faq-list');
+FAQS_DATA.forEach(f => {
+  const el = document.createElement('div');
+  el.className = 'faq-item';
+  el.innerHTML = `
+    <div class="faq-q">
+      <span>${f.q}</span>
+      <div class="faq-ic"><svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="faq-a">${f.a}</div>`;
+  el.querySelector('.faq-q').onclick = () => {
+    const open = el.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(x => x.classList.remove('open'));
+    if (!open) el.classList.add('open');
+  };
+  fl.appendChild(el);
+});
+
+/* ════════ NAV ════════ */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  if (window.scrollY > 60) { nav.classList.add('dark'); nav.classList.remove('top'); }
+  else { nav.classList.remove('dark'); nav.classList.add('top'); }
+});
+document.getElementById('ham-btn').onclick = () => document.getElementById('mob-menu').classList.toggle('open');
+function closeMob() { document.getElementById('mob-menu').classList.remove('open'); }
+document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', closeMob));
+function smoothTo(id) {
+  const el = document.querySelector(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ════════ MODAL ════════ */
+function openModal(title, ico) {
+  document.getElementById('mbadge').textContent = `${ico} ${title}`;
+  document.getElementById('ltype').value = title;
+  document.getElementById('lform').reset();
+  document.getElementById('modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal-close').onclick = closeModal;
+document.getElementById('modal-bg').onclick = e => { if (e.target === document.getElementById('modal-bg')) closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ════════ TOAST ════════ */
+let toastT;
+function showToast(title, msg, type = 'ok') {
+  const t = document.getElementById('toast');
+  document.getElementById('tico').textContent  = type === 'ok' ? '✅' : '❌';
+  document.getElementById('ttl').textContent   = title;
+  document.getElementById('tmsg').textContent  = msg;
+  t.className = 'show ' + type;
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { t.className = ''; }, 5500);
+}
+
+/* ════════ LEAD FORM ════════ */
+document.getElementById('lform').onsubmit = async e => {
+  e.preventDefault();
+  const btn = document.getElementById('lbtn');
+  const name = document.getElementById('ln').value.trim();
+  const mobile = document.getElementById('lm').value.trim();
+  const email = document.getElementById('le').value.trim();
+  const city  = document.getElementById('lc').value.trim();
+  const amount = document.getElementById('la').value.trim();
+  const loanType = document.getElementById('ltype').value;
+  if (!/^\d{10}$/.test(mobile)) { showToast('Invalid Mobile', 'Please enter a valid 10-digit mobile number.', 'err'); return; }
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  try {
+    const r = await fetch('http://localhost:5000/api/leads', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, mobile, email, city, loanType, amount: parseFloat(amount) })
+    });
+    const d = await r.json();
+    if (r.ok && d.success) { closeModal(); showToast('Application Received!', `Thank you ${name}! Our expert will call within 2 hours.`); }
+    else showToast('Submission Failed', d.message || 'Something went wrong. Please retry.', 'err');
+  } catch (err) { showToast('Server Unreachable', 'Make sure your backend is running on port 5000.', 'err'); }
+  finally { btn.disabled = false; btn.textContent = 'Get Free Consultation →'; }
+};
+
+/* ════════ PARTNER FORM ════════ */
+document.getElementById('pform').onsubmit = async e => {
+  e.preventDefault();
+  const btn = document.getElementById('pbtn');
+  const name = document.getElementById('pn').value.trim();
+  const mobile = document.getElementById('pm').value.trim();
+  const city = document.getElementById('pc').value.trim();
+  const profession = document.getElementById('pp').value;
+  if (!/^\d{10}$/.test(mobile)) { showToast('Invalid Mobile', 'Please enter a valid 10-digit mobile number.', 'err'); return; }
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  try {
+    const r = await fetch('http://localhost:5000/api/partners', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, mobile, city, profession })
+    });
+    const d = await r.json();
+    if (r.ok && d.success) { showToast('Welcome Aboard! 🎉', `${name}, our team will contact you within 24 hours!`); document.getElementById('pform').reset(); }
+    else showToast('Error', d.message || 'Something went wrong.', 'err');
+  } catch (err) { showToast('Server Unreachable', 'Make sure your backend is running on port 5000.', 'err'); }
+  finally { btn.disabled = false; btn.textContent = '🚀 Start Earning with Zynext Partners'; }
+};
+
+/* ════════ EMI CALCULATOR ════════ */
+function fmt(n) {
+  if (n >= 10000000) return '₹' + (n / 10000000).toFixed(2) + ' Cr';
+  if (n >= 100000)   return '₹' + (n / 100000).toFixed(1) + 'L';
+  return '₹' + Math.round(n).toLocaleString('en-IN');
+}
+function calcEMI() {
+  const P = +document.getElementById('sAmt').value;
+  const r = +document.getElementById('sRate').value / 12 / 100;
+  const n = +document.getElementById('sTen').value * 12;
+  const emi = r === 0 ? P / n : P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  const tot = emi * n, interest = tot - P;
+  const pp = Math.round(P / tot * 100);
+  document.getElementById('dAmt').textContent   = fmt(P);
+  document.getElementById('dTen').textContent   = document.getElementById('sTen').value + ' Years';
+  document.getElementById('dRate').textContent  = (+document.getElementById('sRate').value).toFixed(1) + '%';
+  document.getElementById('rEMI').textContent   = '₹' + Math.round(emi).toLocaleString('en-IN');
+  document.getElementById('rPrin').textContent  = fmt(P);
+  document.getElementById('rInt').textContent   = fmt(Math.round(interest));
+  document.getElementById('rTot').textContent   = fmt(Math.round(tot));
+  document.getElementById('rMonths').textContent = n;
+  document.getElementById('bPrin').textContent  = fmt(P);
+  document.getElementById('bInt').textContent   = fmt(Math.round(interest));
+  document.getElementById('barP').style.width   = pp + '%';
+  document.getElementById('barI').style.width   = (100 - pp) + '%';
+  document.getElementById('pPct').textContent   = pp + '%';
+  document.getElementById('iPct').textContent   = (100 - pp) + '%';
+  drawDonut(P, interest);
+}
+function drawDonut(p, i) {
+  const cv = document.getElementById('dnut'), ctx = cv.getContext('2d');
+  const tot = p + i, r = 42, cx = 55, cy = 55, lw = 14;
+  ctx.clearRect(0, 0, 110, 110);
+  const arc = (s, e, c) => { ctx.beginPath(); ctx.arc(cx, cy, r, s, e); ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke(); };
+  const pa = (p / tot) * 2 * Math.PI;
+  arc(-Math.PI / 2, -Math.PI / 2 + pa, '#3B82F6');
+  arc(-Math.PI / 2 + pa, 3 * Math.PI / 2, '#F87171');
+  ctx.fillStyle = 'rgba(255,255,255,.18)';
+  ctx.font = 'bold 12px Cormorant Garamond';
+  ctx.textAlign = 'center';
+  ctx.fillText(Math.round(p / tot * 100) + '%', cx, cy + 5);
+}
+['sAmt', 'sTen', 'sRate'].forEach(id => document.getElementById(id).addEventListener('input', calcEMI));
+document.getElementById('ctabs').addEventListener('click', e => {
+  const b = e.target.closest('.calc-tab');
+  if (!b) return;
+  document.querySelectorAll('.calc-tab').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('sRate').value = b.dataset.r;
+  calcEMI();
+});
+calcEMI();
+
+/* ════════ COUNTER ANIMATION ════════ */
+function animCount(el) {
+  const target = +el.dataset.t, duration = 1800;
+  let current = 0;
+  const id = setInterval(() => {
+    current = Math.min(current + target / duration * 16, target);
+    el.textContent = Math.floor(current).toLocaleString('en-IN');
+    if (current >= target) clearInterval(id);
+  }, 16);
+}
+
+/* ════════ SCROLL REVEAL ════════ */
+function observeReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        if (e.target.classList.contains('ctr') && !e.target._done) { e.target._done = true; animCount(e.target); }
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.rv, .rv-l, .rv-r, .ctr').forEach(el => obs.observe(el));
+}
+observeReveal();
+
+/* ════════ PRELOADER ════════ */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('preloader').classList.add('out'), 1400);
+});
+
+/* ════════ RESPONSIVE GRIDS ════════ */
+function applyResponsive() {
+  const w = window.innerWidth;
+  const stepGrid = document.querySelector('.step-card')?.closest('div[style*="grid-template-columns:repeat(3"]');
+  const whyGrid  = document.getElementById('why-grid');
+  const banksGrid = document.getElementById('banks-grid');
+  const calcGrid  = document.getElementById('calc-grid');
+  const footerGrid = document.querySelector('footer .wrap > div[style*="grid-template-columns:2fr"]');
+  const testiGrid  = document.getElementById('testi-grid');
+  const aboutGrid  = document.querySelector('#about .wrap > div[style*="grid-template-columns:1fr 1fr"]');
+  const partnerGrid = document.querySelector('#partner .wrap > div[style*="grid-template-columns:1fr 1fr"]');
+  const howGrid    = document.querySelector('.sec-white div[style*="grid-template-columns:repeat(3,1fr)"]');
+
+  if (w < 768) {
+    if (whyGrid) whyGrid.style.gridTemplateColumns = '1fr';
+    if (banksGrid) banksGrid.style.gridTemplateColumns = 'repeat(2,1fr)';
+    if (calcGrid) calcGrid.style.gridTemplateColumns = '1fr';
+    if (footerGrid) footerGrid.style.gridTemplateColumns = '1fr';
+    if (testiGrid) testiGrid.style.gridTemplateColumns = '1fr';
+    if (aboutGrid) aboutGrid.style.gridTemplateColumns = '1fr';
+    if (partnerGrid) partnerGrid.style.gridTemplateColumns = '1fr';
+    if (howGrid) howGrid.style.gridTemplateColumns = '1fr';
+  } else if (w < 1024) {
+    if (whyGrid) whyGrid.style.gridTemplateColumns = 'repeat(2,1fr)';
+    if (banksGrid) banksGrid.style.gridTemplateColumns = 'repeat(3,1fr)';
+    if (testiGrid) testiGrid.style.gridTemplateColumns = 'repeat(2,1fr)';
+    if (aboutGrid) aboutGrid.style.gridTemplateColumns = '1fr';
+    if (partnerGrid) partnerGrid.style.gridTemplateColumns = '1fr';
+  } else {
+    if (whyGrid) whyGrid.style.gridTemplateColumns = 'repeat(3,1fr)';
+    if (banksGrid) banksGrid.style.gridTemplateColumns = 'repeat(6,1fr)';
+    if (calcGrid) calcGrid.style.gridTemplateColumns = '1fr 1fr';
+    if (testiGrid) testiGrid.style.gridTemplateColumns = 'repeat(3,1fr)';
+    if (aboutGrid) aboutGrid.style.gridTemplateColumns = '1fr 1fr';
+    if (partnerGrid) partnerGrid.style.gridTemplateColumns = '1fr 1fr';
+  }
+}
+applyResponsive();
+window.addEventListener('resize', applyResponsive);
+</script>
+</body>
+</html>

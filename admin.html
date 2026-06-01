@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zynext Partners — Operations Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   ZYNEXT ADMIN — REFINED DARK DASHBOARD
+   Aesthetic: Sophisticated dark ops panel
+   Fonts: Syne (headings) + Instrument Sans (body) + IBM Plex Mono (data)
+══════════════════════════════════════ */
+:root{
+  --bg:       #080C14;
+  --surface:  #0D1220;
+  --surface2: #111826;
+  --surface3: #161E2E;
+  --border:   rgba(255,255,255,.07);
+  --border2:  rgba(255,255,255,.12);
+  --text:     #E2E8F0;
+  --muted:    #64748B;
+  --soft:     #94A3B8;
+  --blue:     #3B82F6;
+  --blue2:    #1D4ED8;
+  --teal:     #14B8A6;
+  --gold:     #F59E0B;
+  --green:    #22C55E;
+  --red:      #EF4444;
+  --purple:   #A855F7;
+  --orange:   #F97316;
+  --indigo:   #6366F1;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Instrument Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.syne{font-family:'Syne',sans-serif;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:rgba(59,130,246,.4);border-radius:3px;}
+
+/* ── TOP NAV ── */
+.topbar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(20px);
+}
+.topbar-inner{
+  max-width:1600px;margin:0 auto;
+  padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:62px;
+}
+.brand-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Syne',sans-serif;
+  font-size:18px;font-weight:700;color:#fff;
+  letter-spacing:-.02em;
+}
+.brand-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,#3B82F6,#1D4ED8);
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(59,130,246,.35);
+}
+.brand-icon span{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.08em;}
+.brand-text span{color:var(--blue);}
+
+.nav-status{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(34,197,94,.08);
+  border:1px solid rgba(34,197,94,.2);
+  border-radius:99px;padding:4px 14px;
+  font-size:12px;font-weight:600;color:#4ADE80;
+}
+.live-dot{width:6px;height:6px;background:#22C55E;border-radius:50%;animation:livepulse 1.8s ease-in-out infinite;}
+@keyframes livepulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.5);}50%{opacity:.5;box-shadow:0 0 0 4px rgba(34,197,94,0);}}
+
+.nav-time{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);}
+.refresh-btn{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);
+  border-radius:8px;padding:6px 14px;
+  font-size:12.5px;font-weight:600;color:var(--blue);
+  cursor:pointer;transition:all .2s;
+}
+.refresh-btn:hover{background:rgba(59,130,246,.18);border-color:rgba(59,130,246,.4);}
+.refresh-btn:active .spin{animation:spin .5s linear;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── MAIN LAYOUT ── */
+.main{max-width:1600px;margin:0 auto;padding:28px;}
+
+/* ── STAT CARDS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+@media(max-width:900px){.stats-row{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.stats-row{grid-template-columns:1fr;}}
+
+.stat-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;padding:22px 24px;
+  position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.stat-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.stat-card::before{
+  content:'';position:absolute;
+  inset:0;border-radius:16px;
+  opacity:0;transition:opacity .25s;
+}
+.stat-card:hover::before{opacity:1;}
+.sc-blue::before{background:radial-gradient(circle at top right,rgba(59,130,246,.07),transparent 60%);}
+.sc-teal::before{background:radial-gradient(circle at top right,rgba(20,184,166,.07),transparent 60%);}
+.sc-gold::before{background:radial-gradient(circle at top right,rgba(245,158,11,.07),transparent 60%);}
+.sc-purple::before{background:radial-gradient(circle at top right,rgba(168,85,247,.07),transparent 60%);}
+
+.stat-icon{
+  width:42px;height:42px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:14px;
+}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:36px;font-weight:700;
+  color:#fff;line-height:1;margin-bottom:4px;
+}
+.stat-label{font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:.02em;}
+.stat-trend{
+  position:absolute;top:20px;right:20px;
+  font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:99px;
+}
+.trend-up{background:rgba(34,197,94,.1);color:#4ADE80;border:1px solid rgba(34,197,94,.2);}
+.trend-new{background:rgba(59,130,246,.1);color:#60A5FA;border:1px solid rgba(59,130,246,.2);}
+
+/* ── PANEL ── */
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;
+}
+.panel-header{
+  padding:20px 26px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.panel-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff;}
+.panel-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* ── TABS ── */
+.tab-row{display:flex;gap:4px;background:var(--surface3);border-radius:11px;padding:4px;}
+.tab-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:9px 20px;border-radius:8px;
+  font-size:13.5px;font-weight:600;
+  cursor:pointer;border:none;
+  background:transparent;color:var(--soft);
+  transition:all .2s;white-space:nowrap;
+}
+.tab-btn:hover:not(.active){background:rgba(255,255,255,.04);color:var(--text);}
+.tab-btn.active{background:var(--surface2);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.tab-count{
+  font-size:10.5px;font-weight:700;
+  padding:2px 8px;border-radius:99px;
+  background:rgba(59,130,246,.15);color:var(--blue);
+}
+.tab-btn.active .tab-count{background:var(--blue);color:#fff;}
+
+/* ── SEARCH / FILTER BAR ── */
+.toolbar{
+  padding:14px 26px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.search-wrap{
+  position:relative;flex:1;min-width:200px;max-width:360px;
+}
+.search-input{
+  width:100%;background:var(--surface3);
+  border:1px solid var(--border);border-radius:9px;
+  padding:9px 14px 9px 36px;
+  font-family:'Instrument Sans',sans-serif;font-size:13.5px;
+  color:var(--text);outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-input::placeholder{color:var(--muted);}
+.search-input:focus{border-color:rgba(59,130,246,.5);box-shadow:0 0 0 3px rgba(59,130,246,.1);}
+.search-icon{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  color:var(--muted);pointer-events:none;
+}
+.filter-select{
+  background:var(--surface3);border:1px solid var(--border);
+  border-radius:9px;padding:9px 14px;
+  font-family:'Instrument Sans',sans-serif;font-size:13px;
+  color:var(--text);outline:none;cursor:pointer;
+  transition:border-color .2s;
+}
+.filter-select:focus{border-color:rgba(59,130,246,.5);}
+.export-btn{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(20,184,166,.1);border:1px solid rgba(20,184,166,.25);
+  border-radius:9px;padding:9px 16px;
+  font-size:13px;font-weight:600;color:var(--teal);
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.export-btn:hover{background:rgba(20,184,166,.18);}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead tr{border-bottom:1px solid var(--border);}
+th{
+  padding:13px 16px;
+  font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;
+  background:var(--surface);
+  position:sticky;top:0;z-index:1;
+}
+th:first-child{padding-left:26px;}
+th:last-child{padding-right:26px;}
+
+tbody tr{
+  border-bottom:1px solid var(--border);
+  transition:background .15s;
+}
+tbody tr:hover{background:rgba(255,255,255,.022);}
+tbody tr:last-child{border-bottom:none;}
+
+td{
+  padding:14px 16px;
+  font-size:13.5px;color:var(--text);
+  vertical-align:middle;
+}
+td:first-child{padding-left:26px;}
+td:last-child{padding-right:26px;}
+
+/* ── TABLE CELLS ── */
+.cell-name{
+  display:flex;align-items:center;gap:10px;
+}
+.avatar{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  color:#fff;flex-shrink:0;
+}
+.name-main{font-weight:600;color:#fff;font-size:13.5px;}
+.name-id{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);}
+
+.cell-mobile{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;color:var(--soft);letter-spacing:.03em;
+}
+
+.loan-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:600;
+  padding:4px 11px;border-radius:6px;
+  white-space:nowrap;
+}
+
+.amount-cell{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13.5px;font-weight:600;color:#fff;
+}
+.amount-sub{font-size:10.5px;color:var(--muted);font-weight:400;}
+
+.date-cell{font-size:12px;color:var(--soft);}
+.date-time{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);}
+
+/* ── STATUS DROPDOWN ── */
+.status-select{
+  background:transparent;
+  border:1px solid var(--border);border-radius:8px;
+  padding:6px 10px;font-size:12px;font-weight:600;
+  cursor:pointer;outline:none;
+  transition:all .2s;width:180px;
+  font-family:'Instrument Sans',sans-serif;
+}
+.status-select:focus{border-color:rgba(59,130,246,.5);box-shadow:0 0 0 3px rgba(59,130,246,.1);}
+.status-select.s-new     {color:#60A5FA;border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.08);}
+.status-select.s-contacted{color:#34D399;border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08);}
+.status-select.s-docs    {color:#FBBF24;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08);}
+.status-select.s-loggedin{color:#A78BFA;border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.08);}
+.status-select.s-disbursed{color:#4ADE80;border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.08);}
+.status-select.s-rejected{color:#F87171;border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.08);}
+.status-select option{background:#1a2035;color:#fff;}
+
+/* Status badge (read-only) */
+.status-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:700;
+  padding:4px 11px;border-radius:6px;
+  letter-spacing:.02em;
+}
+.sb-active{background:rgba(52,211,153,.1);color:#34D399;border:1px solid rgba(52,211,153,.2);}
+.sb-new   {background:rgba(59,130,246,.1);color:#60A5FA;border:1px solid rgba(59,130,246,.2);}
+
+/* ── ACTION BUTTONS ── */
+.btn-wa{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(37,211,102,.12);
+  border:1px solid rgba(37,211,102,.3);
+  border-radius:8px;padding:7px 14px;
+  font-size:12.5px;font-weight:700;color:#25D366;
+  cursor:pointer;transition:all .2s;white-space:nowrap;text-decoration:none;
+}
+.btn-wa:hover{background:rgba(37,211,102,.22);transform:scale(1.03);}
+
+.btn-view{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(99,102,241,.12);
+  border:1px solid rgba(99,102,241,.25);
+  border-radius:8px;padding:7px 12px;
+  font-size:12px;font-weight:600;color:#818CF8;
+  cursor:pointer;transition:all .2s;
+}
+.btn-view:hover{background:rgba(99,102,241,.2);}
+
+/* ── SAVING TOAST ── */
+.save-flash{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  display:none;align-items:center;gap:10px;
+  border-radius:12px;padding:14px 20px;
+  box-shadow:0 16px 48px rgba(0,0,0,.5);
+  animation:slideUp .3s ease;
+  font-size:13.5px;font-weight:600;
+}
+.save-flash.show{display:flex;}
+.save-flash.ok{background:#0D2E1A;border:1.5px solid rgba(34,197,94,.4);color:#4ADE80;}
+.save-flash.err{background:#2A0D0D;border:1.5px solid rgba(239,68,68,.4);color:#F87171;}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+
+/* ── EMPTY STATE ── */
+.empty-state{
+  padding:64px 32px;text-align:center;
+}
+.empty-icon{font-size:48px;margin-bottom:16px;opacity:.5;}
+.empty-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--soft);margin-bottom:6px;}
+.empty-sub{font-size:14px;color:var(--muted);}
+
+/* ── LOADING SKELETON ── */
+.skeleton{background:linear-gradient(90deg,var(--surface3) 25%,rgba(255,255,255,.04) 50%,var(--surface3) 75%);background-size:400% 100%;animation:shimmer 1.5s infinite;border-radius:6px;}
+@keyframes shimmer{to{background-position:-400% 0;}}
+
+/* ── DETAIL MODAL ── */
+#detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;}
+#detail-overlay.open{display:flex;}
+.detail-box{background:var(--surface);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:520px;padding:32px;position:relative;animation:slideUp .3s ease;box-shadow:0 40px 80px rgba(0,0,0,.6);}
+
+/* ── MISC ── */
+.divider{height:1px;background:var(--border);margin:0;}
+.city-tag{font-size:12px;color:var(--soft);display:flex;align-items:center;gap:4px;}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     TOP NAV
+══════════════════════════════════════ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-logo">
+      <div class="brand-icon">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+          <path d="M3 12L12 4l9 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 10v8a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div>Zynext <span>Partners</span></div>
+        <div style="font-size:10px;color:var(--muted);font-weight:400;margin-top:1px;font-family:'Instrument Sans',sans-serif;">Operations Dashboard</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <div class="nav-status"><span class="live-dot"></span>Live Data</div>
+      <div class="nav-time mono" id="clock">--:--:--</div>
+      <button class="refresh-btn" onclick="refreshAll()">
+        <svg id="refresh-icon" class="spin" width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Refresh
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════ -->
+<div class="main">
+
+  <!-- Page header -->
+  <div style="margin-bottom:24px;">
+    <h1 class="syne" style="font-size:22px;font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:4px;">Lead Management Centre</h1>
+    <p style="font-size:13.5px;color:var(--muted);">Track, manage and action all incoming customer leads and partner applications in real time.</p>
+  </div>
+
+  <!-- ── STAT CARDS ── -->
+  <div class="stats-row">
+    <!-- Total Leads -->
+    <div class="stat-card sc-blue">
+      <div class="stat-icon" style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.2);">👤</div>
+      <div class="stat-num" id="stat-leads">—</div>
+      <div class="stat-label">Total Customer Leads</div>
+      <div class="stat-trend trend-up" id="trend-leads">+0 today</div>
+    </div>
+    <!-- Total Partners -->
+    <div class="stat-card sc-teal">
+      <div class="stat-icon" style="background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.2);">🤝</div>
+      <div class="stat-num" id="stat-partners">—</div>
+      <div class="stat-label">Partner Applications</div>
+      <div class="stat-trend trend-new" id="trend-partners">+0 today</div>
+    </div>
+    <!-- New / Pending -->
+    <div class="stat-card sc-gold">
+      <div class="stat-icon" style="background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.2);">⏳</div>
+      <div class="stat-num" id="stat-new">—</div>
+      <div class="stat-label">Leads Pending Action</div>
+      <div class="stat-trend" style="background:rgba(245,158,11,.1);color:#FCD34D;border:1px solid rgba(245,158,11,.2);" id="trend-new">Status: New</div>
+    </div>
+    <!-- Disbursed -->
+    <div class="stat-card sc-purple">
+      <div class="stat-icon" style="background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.2);">✅</div>
+      <div class="stat-num" id="stat-disbursed">—</div>
+      <div class="stat-label">Disbursed / Converted</div>
+      <div class="stat-trend" style="background:rgba(168,85,247,.1);color:#D8B4FE;border:1px solid rgba(168,85,247,.2);" id="trend-disbursed">This month</div>
+    </div>
+  </div>
+
+  <!-- ── MAIN PANEL ── -->
+  <div class="panel">
+    <!-- Tabs -->
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">Incoming Data</div>
+        <div class="panel-sub">Auto-refreshes on load · Update status inline</div>
+      </div>
+      <div class="tab-row">
+        <button class="tab-btn active" id="tab-leads" onclick="switchTab('leads')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Customer Leads
+          <span class="tab-count" id="tc-leads">0</span>
+        </button>
+        <button class="tab-btn" id="tab-partners" onclick="switchTab('partners')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Partner Applications
+          <span class="tab-count" id="tc-partners">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar" id="toolbar-leads">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="text" class="search-input" placeholder="Search name, mobile, city…" oninput="filterLeads(this.value)"/>
+      </div>
+      <select class="filter-select" id="status-filter" onchange="filterLeads()">
+        <option value="">All Statuses</option>
+        <option value="New">New</option>
+        <option value="Contacted">Contacted</option>
+        <option value="Documents Collected">Docs Collected</option>
+        <option value="Logged in Bank">Logged in Bank</option>
+        <option value="Disbursed">Disbursed</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <select class="filter-select" id="loan-filter" onchange="filterLeads()">
+        <option value="">All Loan Types</option>
+        <option>Home Loan</option>
+        <option>Personal Loan</option>
+        <option>Business Loan</option>
+        <option>Machinery Loan</option>
+        <option>Education Loan</option>
+        <option>New Car Loan</option>
+        <option>Used Car Loan</option>
+        <option>Loan Against Property</option>
+        <option>Credit Card</option>
+      </select>
+      <button class="export-btn" onclick="exportCSV('leads')">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Export CSV
+      </button>
+    </div>
+    <div class="toolbar" id="toolbar-partners" style="display:none;">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="text" class="search-input" placeholder="Search name, mobile, city…" oninput="filterPartners(this.value)"/>
+      </div>
+      <select class="filter-select" id="prof-filter" onchange="filterPartners()">
+        <option value="">All Professions</option>
+        <option>Financial Advisor</option>
+        <option>Insurance Agent</option>
+        <option>Real Estate Agent</option>
+        <option>CA / Accountant</option>
+        <option>Bank Employee</option>
+        <option>Freelancer / DSA</option>
+        <option>Business Owner</option>
+        <option>Other</option>
+      </select>
+      <button class="export-btn" onclick="exportCSV('partners')">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Export CSV
+      </button>
+    </div>
+
+    <!-- ── LEADS TABLE ── -->
+    <div id="view-leads">
+      <div class="table-wrap">
+        <table id="leads-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px;">Customer</th>
+              <th style="min-width:140px;">Mobile</th>
+              <th style="min-width:160px;">Loan Type</th>
+              <th style="min-width:130px;">City</th>
+              <th style="min-width:130px;">Amount</th>
+              <th style="min-width:120px;">Date</th>
+              <th style="min-width:190px;">Status</th>
+              <th style="min-width:180px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody">
+            <tr><td colspan="8"><div class="empty-state"><div class="empty-icon">⏳</div><div class="empty-title">Loading leads…</div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── PARTNERS TABLE ── -->
+    <div id="view-partners" style="display:none;">
+      <div class="table-wrap">
+        <table id="partners-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px;">Partner</th>
+              <th style="min-width:140px;">Mobile</th>
+              <th style="min-width:180px;">Profession</th>
+              <th style="min-width:130px;">City</th>
+              <th style="min-width:130px;">Applied On</th>
+              <th style="min-width:110px;">Status</th>
+              <th style="min-width:160px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="partners-tbody">
+            <tr><td colspan="7"><div class="empty-state"><div class="empty-icon">⏳</div><div class="empty-title">Loading partners…</div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="padding:14px 26px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="font-size:12px;color:var(--muted);" id="table-info">Showing all records</div>
+      <div style="font-size:11px;color:var(--muted);">Last refreshed: <span id="last-refresh" class="mono">never</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     DETAIL MODAL
+══════════════════════════════════════ -->
+<div id="detail-overlay">
+  <div class="detail-box">
+    <button onclick="closeDetail()" style="position:absolute;top:16px;right:16px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='var(--muted)'">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SAVE FLASH TOAST
+══════════════════════════════════════ -->
+<div id="save-flash" class="save-flash">
+  <span id="flash-icon" style="font-size:18px;"></span>
+  <span id="flash-msg" style="font-size:13.5px;font-weight:600;"></span>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+/* ═══════════════ CONSTANTS ═══════════════ */
+const API = 'http://localhost:5000';
+const STATUS_OPTIONS = ['New','Contacted','Documents Collected','Logged in Bank','Disbursed','Rejected'];
+const STATUS_CLASS = {
+  'New':'s-new','Contacted':'s-contacted',
+  'Documents Collected':'s-docs','Logged in Bank':'s-loggedin',
+  'Disbursed':'s-disbursed','Rejected':'s-rejected'
+};
+const LOAN_COLORS = {
+  'Home Loan':         {bg:'rgba(59,130,246,.12)',c:'#60A5FA',e:'🏡'},
+  'Personal Loan':     {bg:'rgba(245,158,11,.12)',c:'#FCD34D',e:'💳'},
+  'Business Loan':     {bg:'rgba(20,184,166,.12)',c:'#2DD4BF',e:'🏢'},
+  'Machinery Loan':    {bg:'rgba(168,85,247,.12)',c:'#D8B4FE',e:'⚙️'},
+  'Education Loan':    {bg:'rgba(14,165,233,.12)',c:'#7DD3FC',e:'🎓'},
+  'Credit Card':       {bg:'rgba(244,63,94,.12)',c:'#FDA4AF',e:'💎'},
+  'New Car Loan':      {bg:'rgba(99,102,241,.12)',c:'#A5B4FC',e:'🚘'},
+  'Used Car Loan':     {bg:'rgba(249,115,22,.12)',c:'#FDBA74',e:'🚗'},
+  'Loan Against Property':{bg:'rgba(34,197,94,.12)',c:'#86EFAC',e:'🏗️'},
+};
+const PROF_COLORS = {
+  'Financial Advisor': {bg:'rgba(59,130,246,.12)',c:'#60A5FA'},
+  'Insurance Agent':   {bg:'rgba(20,184,166,.12)',c:'#2DD4BF'},
+  'Real Estate Agent': {bg:'rgba(168,85,247,.12)',c:'#D8B4FE'},
+  'CA / Accountant':   {bg:'rgba(245,158,11,.12)',c:'#FCD34D'},
+  'Bank Employee':     {bg:'rgba(14,165,233,.12)',c:'#7DD3FC'},
+  'Freelancer / DSA':  {bg:'rgba(34,197,94,.12)',c:'#86EFAC'},
+  'Business Owner':    {bg:'rgba(244,63,94,.12)',c:'#FDA4AF'},
+  'Other':             {bg:'rgba(100,116,139,.12)',c:'#94A3B8'},
+};
+const AVATAR_COLORS = ['#1D4ED8','#0F766E','#7C3AED','#BE185D','#B45309','#155E75','#065F46','#9A3412'];
+
+/* ═══════════════ STATE ═══════════════ */
+let allLeads = [], allPartners = [], currentTab = 'leads';
+
+/* ═══════════════ UTILITIES ═══════════════ */
+function avatarColor(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h);
+  return AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length];
+}
+function initials(name) {
+  return name.trim().split(' ').slice(0,2).map(w=>w[0]?.toUpperCase()||'').join('');
+}
+function fmtAmount(n) {
+  if (!n || isNaN(n)) return '—';
+  const v = parseFloat(n);
+  if (v >= 10000000) return '₹' + (v/10000000).toFixed(2) + ' Cr';
+  if (v >= 100000)   return '₹' + (v/100000).toFixed(1) + 'L';
+  return '₹' + v.toLocaleString('en-IN');
+}
+function fmtDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'});
+}
+function fmtTime(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+}
+function todayCount(arr) {
+  const today = new Date().toDateString();
+  return arr.filter(r => new Date(r.createdAt).toDateString() === today).length;
+}
+
+function flash(msg, type='ok') {
+  const el = document.getElementById('save-flash');
+  document.getElementById('flash-icon').textContent = type==='ok' ? '✅' : '❌';
+  document.getElementById('flash-msg').textContent = msg;
+  el.className = 'save-flash show ' + type;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.className = 'save-flash', 3500);
+}
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+setInterval(updateClock, 1000); updateClock();
+
+/* ═══════════════ FETCH DATA ═══════════════ */
+async function fetchAll() {
+  try {
+    const [rL, rP] = await Promise.all([
+      fetch(`${API}/api/admin/leads`),
+      fetch(`${API}/api/admin/partners`)
+    ]);
+    const dL = await rL.json();
+    const dP = await rP.json();
+
+    allLeads    = (dL.data || []).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    allPartners = (dP.data || []).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+
+    updateStats();
+    renderLeads(allLeads);
+    renderPartners(allPartners);
+    document.getElementById('last-refresh').textContent = new Date().toLocaleTimeString('en-IN');
+    flash('Data refreshed successfully');
+  } catch(e) {
+    flash('Cannot reach backend. Is server running on port 5000?', 'err');
+    console.error(e);
+    renderError();
+  }
+}
+
+function refreshAll() {
+  const icon = document.getElementById('refresh-icon');
+  icon.style.animation = 'none';
+  void icon.offsetWidth;
+  icon.style.animation = 'spin .7s linear';
+  fetchAll();
+}
+
+/* ═══════════════ STATS ═══════════════ */
+function updateStats() {
+  const newLeads = allLeads.filter(l => l.status === 'New').length;
+  const disbursed = allLeads.filter(l => l.status === 'Disbursed').length;
+
+  document.getElementById('stat-leads').textContent     = allLeads.length;
+  document.getElementById('stat-partners').textContent  = allPartners.length;
+  document.getElementById('stat-new').textContent       = newLeads;
+  document.getElementById('stat-disbursed').textContent = disbursed;
+
+  document.getElementById('trend-leads').textContent     = `+${todayCount(allLeads)} today`;
+  document.getElementById('trend-partners').textContent  = `+${todayCount(allPartners)} today`;
+  document.getElementById('tc-leads').textContent        = allLeads.length;
+  document.getElementById('tc-partners').textContent     = allPartners.length;
+}
+
+/* ═══════════════ RENDER LEADS ═══════════════ */
+function renderLeads(data) {
+  const tbody = document.getElementById('leads-tbody');
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <div class="empty-title">No leads found</div>
+      <div class="empty-sub">Try adjusting your filters</div>
+    </div></td></tr>`;
+    document.getElementById('table-info').textContent = 'No records';
+    return;
+  }
+
+  tbody.innerHTML = data.map((lead, idx) => {
+    const lc = LOAN_COLORS[lead.loanType] || {bg:'rgba(100,116,139,.12)',c:'#94A3B8',e:'📋'};
+    const sc = STATUS_CLASS[lead.status] || 's-new';
+    const options = STATUS_OPTIONS.map(s =>
+      `<option value="${s}" ${s===lead.status?'selected':''}>${s}</option>`
+    ).join('');
+    const wa = `https://wa.me/91${lead.mobile}?text=${encodeURIComponent(`Hi ${lead.name}! This is the Zynext Partners team. We received your enquiry for a ${lead.loanType} of ${fmtAmount(lead.amount)}. We'd love to discuss the best options for you!`)}`;
+
+    return `<tr data-id="${lead.id}" id="row-lead-${lead.id}">
+      <td>
+        <div class="cell-name">
+          <div class="avatar" style="background:${avatarColor(lead.name)}">${initials(lead.name)}</div>
+          <div>
+            <div class="name-main">${escHtml(lead.name)}</div>
+            <div class="name-id mono">#L${String(lead.id).padStart(4,'0')} · ${escHtml(lead.email||'')}</div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="cell-mobile">${escHtml(lead.mobile)}</div>
+      </td>
+      <td>
+        <div class="loan-badge" style="background:${lc.bg};color:${lc.c}">
+          <span>${lc.e}</span> ${escHtml(lead.loanType||'—')}
+        </div>
+      </td>
+      <td><div class="city-tag">📍 ${escHtml(lead.city||'—')}</div></td>
+      <td>
+        <div class="amount-cell">${fmtAmount(lead.amount)}</div>
+        <div class="amount-sub">Loan requirement</div>
+      </td>
+      <td>
+        <div class="date-cell">${fmtDate(lead.createdAt)}</div>
+        <div class="date-time mono">${fmtTime(lead.createdAt)}</div>
+      </td>
+      <td>
+        <select class="status-select ${sc}" onchange="updateStatus(${lead.id}, this)" title="Update lead status">
+          ${options}
+        </select>
+      </td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <a href="${wa}" target="_blank" class="btn-wa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <button class="btn-view" onclick='showLeadDetail(${JSON.stringify(lead).replace(/'/g,"&#39;")})'>
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('table-info').textContent = `Showing ${data.length} of ${allLeads.length} leads`;
+}
+
+/* ═══════════════ RENDER PARTNERS ═══════════════ */
+function renderPartners(data) {
+  const tbody = document.getElementById('partners-tbody');
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <div class="empty-title">No partner applications found</div>
+      <div class="empty-sub">Try adjusting your filters</div>
+    </div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.map(p => {
+    const pc = PROF_COLORS[p.profession] || {bg:'rgba(100,116,139,.12)',c:'#94A3B8'};
+    const wa = `https://wa.me/91${p.mobile}?text=${encodeURIComponent(`Hi ${p.name}! Welcome to Zynext Partners! We received your application to join our DSA network. Our team will guide you through the onboarding process. Excited to have you on board!`)}`;
+
+    return `<tr>
+      <td>
+        <div class="cell-name">
+          <div class="avatar" style="background:${avatarColor(p.name)}">${initials(p.name)}</div>
+          <div>
+            <div class="name-main">${escHtml(p.name)}</div>
+            <div class="name-id mono">#P${String(p.id).padStart(4,'0')}</div>
+          </div>
+        </div>
+      </td>
+      <td><div class="cell-mobile">${escHtml(p.mobile)}</div></td>
+      <td>
+        <div class="loan-badge" style="background:${pc.bg};color:${pc.c}">
+          ${escHtml(p.profession||'—')}
+        </div>
+      </td>
+      <td><div class="city-tag">📍 ${escHtml(p.city||'—')}</div></td>
+      <td>
+        <div class="date-cell">${fmtDate(p.createdAt)}</div>
+        <div class="date-time mono">${fmtTime(p.createdAt)}</div>
+      </td>
+      <td>
+        <div class="status-badge sb-new">🟢 New</div>
+      </td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <a href="${wa}" target="_blank" class="btn-wa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <button class="btn-view" onclick='showPartnerDetail(${JSON.stringify(p).replace(/'/g,"&#39;")})'>
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+/* ═══════════════ UPDATE STATUS ═══════════════ */
+async function updateStatus(id, selectEl) {
+  const newStatus = selectEl.value;
+  const oldClass = [...selectEl.classList].find(c => c.startsWith('s-')) || '';
+  selectEl.disabled = true;
+  selectEl.style.opacity = '.5';
+
+  try {
+    const res = await fetch(`${API}/api/admin/leads/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: newStatus })
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      // Update class for colour
+      const newClass = STATUS_CLASS[newStatus] || 's-new';
+      selectEl.className = `status-select ${newClass}`;
+      // Update local data
+      const lead = allLeads.find(l => l.id === id);
+      if (lead) lead.status = newStatus;
+      updateStats();
+      flash(`Status updated → ${newStatus}`);
+    } else {
+      flash(data.message || 'Update failed', 'err');
+      selectEl.className = `status-select ${oldClass}`;
+    }
+  } catch(e) {
+    flash('Server unreachable. Check backend.', 'err');
+    selectEl.className = `status-select ${oldClass}`;
+  } finally {
+    selectEl.disabled = false;
+    selectEl.style.opacity = '1';
+  }
+}
+
+/* ═══════════════ FILTERS ═══════════════ */
+function filterLeads(searchVal) {
+  const q      = (searchVal !== undefined ? searchVal : document.querySelector('#toolbar-leads .search-input').value).toLowerCase();
+  const status = document.getElementById('status-filter').value;
+  const loan   = document.getElementById('loan-filter').value;
+  const filtered = allLeads.filter(l => {
+    const matchQ = !q || [l.name,l.mobile,l.city,l.email].some(v=>(v||'').toLowerCase().includes(q));
+    const matchS = !status || l.status === status;
+    const matchL = !loan   || l.loanType === loan;
+    return matchQ && matchS && matchL;
+  });
+  renderLeads(filtered);
+}
+
+function filterPartners(searchVal) {
+  const q    = (searchVal !== undefined ? searchVal : document.querySelector('#toolbar-partners .search-input').value).toLowerCase();
+  const prof = document.getElementById('prof-filter').value;
+  const filtered = allPartners.filter(p => {
+    const matchQ = !q || [p.name,p.mobile,p.city].some(v=>(v||'').toLowerCase().includes(q));
+    const matchP = !prof || p.profession === prof;
+    return matchQ && matchP;
+  });
+  renderPartners(filtered);
+}
+
+/* ═══════════════ TABS ═══════════════ */
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('view-leads').style.display     = tab === 'leads'    ? 'block' : 'none';
+  document.getElementById('view-partners').style.display  = tab === 'partners' ? 'block' : 'none';
+  document.getElementById('toolbar-leads').style.display  = tab === 'leads'    ? 'flex'  : 'none';
+  document.getElementById('toolbar-partners').style.display = tab === 'partners' ? 'flex': 'none';
+  document.getElementById('tab-leads').classList.toggle('active',    tab === 'leads');
+  document.getElementById('tab-partners').classList.toggle('active', tab === 'partners');
+  const count = tab === 'leads' ? allLeads.length : allPartners.length;
+  document.getElementById('table-info').textContent = `Showing ${count} record${count!==1?'s':''}`;
+}
+
+/* ═══════════════ DETAIL MODALS ═══════════════ */
+function showLeadDetail(lead) {
+  const lc = LOAN_COLORS[lead.loanType] || {bg:'rgba(100,116,139,.12)',c:'#94A3B8',e:'📋'};
+  const sc = STATUS_CLASS[lead.status] || 's-new';
+  document.getElementById('detail-content').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+      <div class="avatar" style="background:${avatarColor(lead.name)};width:52px;height:52px;border-radius:14px;font-size:18px;">${initials(lead.name)}</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff;">${escHtml(lead.name)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">Lead #L${String(lead.id).padStart(4,'0')}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      ${detailRow('📱','Mobile',lead.mobile,'mono')}
+      ${detailRow('📧','Email',lead.email||'—')}
+      ${detailRow('📍','City',lead.city||'—')}
+      ${detailRow('💰','Loan Amount',fmtAmount(lead.amount),'mono')}
+      ${detailRow(lc.e,'Loan Type',lead.loanType||'—')}
+      ${detailRow('📅','Applied On',fmtDate(lead.createdAt)+' '+fmtTime(lead.createdAt))}
+    </div>
+    <div style="margin-top:16px;padding:14px;background:var(--surface3);border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:12px;color:var(--muted);">Current Status</span>
+      <span class="status-select ${sc}" style="width:auto;cursor:default;padding:6px 14px;font-size:13px;">${lead.status}</span>
+    </div>
+    <a href="https://wa.me/91${lead.mobile}?text=${encodeURIComponent(`Hi ${lead.name}! This is the Zynext Partners team. We received your enquiry for a ${lead.loanType}. Let\'s connect!`)}" target="_blank" class="btn-wa" style="width:100%;justify-content:center;margin-top:14px;padding:13px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Open WhatsApp Chat with ${escHtml(lead.name)}
+    </a>`;
+  document.getElementById('detail-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showPartnerDetail(p) {
+  const pc = PROF_COLORS[p.profession] || {bg:'rgba(100,116,139,.12)',c:'#94A3B8'};
+  document.getElementById('detail-content').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+      <div class="avatar" style="background:${avatarColor(p.name)};width:52px;height:52px;border-radius:14px;font-size:18px;">${initials(p.name)}</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff;">${escHtml(p.name)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">Partner Application #P${String(p.id).padStart(4,'0')}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      ${detailRow('📱','Mobile',p.mobile,'mono')}
+      ${detailRow('📍','City',p.city||'—')}
+      ${detailRow('💼','Profession',p.profession||'—')}
+      ${detailRow('📅','Applied On',fmtDate(p.createdAt)+' '+fmtTime(p.createdAt))}
+    </div>
+    <a href="https://wa.me/91${p.mobile}?text=${encodeURIComponent(`Hi ${p.name}! Welcome to Zynext Partners! We received your application. Our team will reach out shortly to begin your onboarding. Excited to have you!`)}" target="_blank" class="btn-wa" style="width:100%;justify-content:center;margin-top:16px;padding:13px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Open WhatsApp Chat with ${escHtml(p.name)}
+    </a>`;
+  document.getElementById('detail-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function detailRow(ico, label, val, cls='') {
+  return `<div style="background:var(--surface3);border:1px solid var(--border);border-radius:10px;padding:12px;">
+    <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;">${ico} ${label}</div>
+    <div style="font-size:13.5px;color:#fff;font-weight:600;" class="${cls==='mono'?'mono':''}">${escHtml(String(val))}</div>
+  </div>`;
+}
+
+function closeDetail() {
+  document.getElementById('detail-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('detail-overlay').addEventListener('click', e => { if(e.target===document.getElementById('detail-overlay'))closeDetail(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape')closeDetail(); });
+
+/* ═══════════════ EXPORT CSV ═══════════════ */
+function exportCSV(type) {
+  const data = type === 'leads' ? allLeads : allPartners;
+  if (!data.length) { flash('Nothing to export', 'err'); return; }
+
+  const headers = type === 'leads'
+    ? ['ID','Name','Mobile','Email','City','Loan Type','Amount','Status','Date']
+    : ['ID','Name','Mobile','City','Profession','Date'];
+
+  const rows = data.map(r => type === 'leads'
+    ? [r.id, r.name, r.mobile, r.email||'', r.city, r.loanType, r.amount, r.status, fmtDate(r.createdAt)]
+    : [r.id, r.name, r.mobile, r.city, r.profession, fmtDate(r.createdAt)]
+  );
+
+  const csv = [headers, ...rows].map(row => row.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `zynext-${type}-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  flash(`${type === 'leads' ? 'Leads' : 'Partners'} exported as CSV`);
+}
+
+/* ═══════════════ RENDER ERROR ═══════════════ */
+function renderError() {
+  const msg = `<tr><td colspan="8"><div class="empty-state">
+    <div class="empty-icon">🔌</div>
+    <div class="empty-title">Cannot connect to backend</div>
+    <div class="empty-sub">Make sure your server is running: <span style="font-family:'IBM Plex Mono',monospace;color:var(--blue);">node server.js</span></div>
+  </div></td></tr>`;
+  document.getElementById('leads-tbody').innerHTML = msg;
+  document.getElementById('partners-tbody').innerHTML = msg.replace('colspan="8"','colspan="7"');
+}
+
+/* ═══════════════ ESCAPE HTML ═══════════════ */
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ═══════════════ INIT ═══════════════ */
+fetchAll();
+</script>
+</body>
+</html>
